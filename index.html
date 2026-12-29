@@ -39,7 +39,7 @@ label{display:block;font-weight:700;margin-bottom:12px}label input{margin-top:4p
 
 /* הארון */
 #hero{--mist:#d8e6ef;position:relative;isolation:isolate;display:grid;grid-template-columns:100%;grid-template-areas:"mast" "main" "foot";
-  background:linear-gradient(#0a2b50,#33305c 360px,#71384d 920px,#914d38 1440px)}
+  --sky-gradient:linear-gradient(#0a2b50,#33305c 360px,#71384d 920px,#914d38 1440px);background:var(--sky-gradient)}
 #hero::before{content:"";position:absolute;inset:0 0 auto;height:220px;pointer-events:none;z-index:-1;
   background:
     radial-gradient(circle at 3% 118px,#ffffff70 .7px,transparent 1px),
@@ -74,9 +74,13 @@ main{grid-area:main;display:grid;grid-template-columns:100%;grid-template-areas:
 #hero.away :is(.controls,.when){display:none}
 .house{grid-area:house;position:relative;align-self:start;width:calc(100% - 40px);max-width:520px;margin-inline:auto}
 .house:not(.crop)::before{content:"";position:absolute;inset:auto 2% -8px;height:24px;border-radius:50%;background:#130e1c80;filter:blur(10px);pointer-events:none}
-.case{position:relative;aspect-ratio:0.36895;background:var(--free) 0 0/100% 100%;container-type:inline-size}
+.roof,.base{position:relative;width:100%;background:var(--roof) center/100% 100% no-repeat;aspect-ratio:1200/564}
+.base{background-image:var(--base);aspect-ratio:1200/360}
+/* Keep the original 1200 × 3252 coordinate system. Clip only at the two limestone ledges, y = 448 and 3214. */
+.shelf-body{position:relative;margin-block:-1px;width:100%;overflow:hidden;overflow:clip;aspect-ratio:1200/2766}
+.case{position:absolute;top:calc(-44800% / 2766);width:100%;aspect-ratio:0.36895;background:var(--free) 0 0/100% 100%;container-type:inline-size}
 .crop{aspect-ratio:1.52;overflow:hidden;pointer-events:none}
-.book{position:absolute;padding:0;border-radius:4px;color:#ffe9c4;transition:transform .15s}
+.book{position:absolute;padding:0;border-radius:4px;color:#ffe9c4;transition:transform .15s;scroll-margin-bottom:var(--cue-clearance,0px)}
 .book.t{background-image:var(--taken)}.book.d{background-image:var(--done)}
 .book b{position:absolute;inset:11.5% 0 33.5%;display:grid;place-content:center;text-align:center;font-family:var(--disp);font-weight:900;line-height:1.02;white-space:nowrap;text-shadow:0 1px 2px #000}
 .book small{position:absolute;inset:67% 6% 7%;display:grid;place-content:center;font:700 3.5cqi/1 Assistant,Arial,sans-serif;color:#fff;text-shadow:0 1px 3px #000,0 0 2px #000;white-space:nowrap;overflow:hidden}
@@ -145,6 +149,19 @@ section.v{grid-area:view;display:grid;gap:16px;background:var(--bg);padding:24px
 #v-shelf{gap:40px}
 
 .dock{position:fixed;inset:auto 0 0;background:var(--bg);z-index:5}
+#scroll-cue{position:absolute;inset:auto 0 100%;height:56px;z-index:4;display:grid;place-items:center;
+  pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+#scroll-cue.show{opacity:1;visibility:visible;transition-delay:0s}
+#scroll-cue::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:var(--sky-gradient) 0 var(--sky-y) / 100% var(--sky-height) no-repeat;
+  -webkit-mask-image:linear-gradient(transparent,#000d);mask-image:linear-gradient(transparent,#000d)}
+#more-shelves{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:32px;
+  background:rgb(8 24 40 / 88%);border:1px solid #ffffff40;box-shadow:0 3px 14px #080e2066;
+  color:#fff;font-size:15px;font-weight:600;line-height:1.2}
+#scroll-cue.show #more-shelves{pointer-events:auto}
+#more-shelves svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+@keyframes hint-down{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+@media(prefers-reduced-motion:no-preference){#scroll-cue.show svg{animation:hint-down 1.6s ease-in-out infinite}}
 nav[hidden]+.yechi{display:none}
 nav{border-top:1px solid var(--line);display:flex;justify-content:center}
 nav button{flex:0 0 min(25%,150px);height:62px;padding-inline:2px;color:var(--soft);font-weight:700;font-size:15px;line-height:1.2;display:grid;justify-items:center;align-content:center;gap:2px}
@@ -155,7 +172,7 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(520px,
 dialog::backdrop{background:#0a1a26b8}
 dialog>div{padding:24px 20px 28px;display:grid;gap:14px}
 @media(min-width:620px){dialog{margin:auto;border-radius:24px}}
-#toast{position:fixed;inset:auto 16px 112px;margin:auto;width:fit-content;max-width:440px;background:var(--ink);color:var(--bg);font-weight:700;border-radius:14px;padding:12px 18px;z-index:9;text-align:center}
+#toast{position:fixed;inset:auto 16px var(--cue-clearance,112px);margin:auto;width:fit-content;max-width:440px;background:var(--ink);color:var(--bg);font-weight:700;border-radius:14px;padding:12px 18px;z-index:9;text-align:center}
 .demo{background:var(--stone);color:#3a1a12;text-align:center;font-size:15px;line-height:1.2;padding:8px 20px}
 .fly{position:fixed;top:-60px;font:900 34px/1 var(--disp);color:var(--gold);pointer-events:none;z-index:2147483647;animation:fall 3.4s linear forwards}
 @keyframes fall{to{transform:translateY(115vh) rotate(200deg)}}
@@ -170,17 +187,18 @@ dialog>div{padding:24px 20px 28px;display:grid;gap:14px}
   .pick p{font-size:24px}.len button{padding-inline:16px}
 }
 @media(min-width:1024px){
-  #hero{min-height:100vh;grid-template-rows:56px 1fr auto}
-  header{width:100%;max-width:none;padding-inline:max(24px,(100% - 1072px)/2);border-bottom:1px solid #ffffff38}
+  #hero{--gutter:max(24px,(100% - 1072px)/2);--case-width:480px;min-height:100vh;grid-template-rows:56px 1fr auto}
+  header{width:100%;max-width:none;padding-inline:var(--gutter);border-bottom:1px solid #ffffff38}
   .bh{display:grid;gap:8px;max-width:220px}
   .brand{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:600 16px/1.1 Assistant,Arial,sans-serif;color:#fff}
   .dock{display:contents;position:static}
+  #scroll-cue{position:fixed;inset:auto;inset-inline-end:var(--gutter);width:var(--case-width);bottom:env(safe-area-inset-bottom,0px)}
   nav{grid-area:mast;justify-self:center;gap:8px;border:0}
   nav button{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;height:100%;padding-inline:16px;color:var(--mist);border-bottom:2px solid transparent;font-size:16px}
   nav svg{width:20px;height:20px}
   nav [aria-current=page]{color:var(--gold);border-color:currentColor}
   .yechi{grid-area:foot;margin-top:40px;padding:16px;color:var(--mist);border-color:#ffffff38}
-  main{width:100%;max-width:1120px;margin-inline:auto;padding-inline:24px;column-gap:72px;grid-template-columns:minmax(0,1fr) 480px;
+  main{width:100%;max-width:1120px;margin-inline:auto;padding-inline:24px;column-gap:72px;grid-template-columns:minmax(0,1fr) var(--case-width);
     grid-template-areas:"head house" "controls house" "view house" "view base";grid-template-rows:auto auto 1fr auto}
   .top,.controls,.house{width:100%}
   .top{margin-top:48px;gap:8px 16px}.top h1{font-size:44px}
@@ -196,7 +214,7 @@ dialog>div{padding:24px 20px 28px;display:grid;gap:14px}
   .rounds button{border:1px solid #ffffff80}.rounds .on{background:var(--gold);color:#3a2414;border-color:var(--gold)}
   .quotes{grid-area:view;align-self:start;margin-top:24px;color:#fff}
   .say cite{color:var(--mist)}
-  #toast{bottom:24px}
+  #toast{bottom:var(--cue-clearance,24px)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.book.new{animation:none}.fly{display:none}}
 </style>
@@ -222,14 +240,20 @@ dialog>div{padding:24px 20px 28px;display:grid;gap:14px}
     </button>
   </div>
 </header>
-<div class="dock">
+<div class="dock" id="dock">
 <nav id="nav" hidden>
-  <button data-v="shelf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4zM8 4h4v16H8zM13 5l4-1 4 15-4 1z"/></svg><span data-t="shelf"></span></button>
+  <button data-v="shelf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4zM8 4h4v16H8zM13 5l4-1 4 15-4 1z"/></svg><span id="shelf-label" data-t="shelf"></span></button>
   <button data-v="mine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span data-t="mine"></span></button>
   <button data-v="all"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 5a3.500 3.500 0 010 6.500M18 14.500c2.500.8 4 2.700 4 5.500"/></svg><span data-t="all"></span></button>
   <button data-v="why"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.100 9a3 3 0 015.800 1c0 2-2.900 2.700-2.900 4M12 17.200v.1"/></svg><span data-t="why"></span></button>
 </nav>
 <footer class="yechi" lang="he" dir="rtl">יחי אדוננו מורנו ורבינו מלך המשיח לעולם ועד</footer>
+<div id="scroll-cue" hidden>
+  <button type="button" id="more-shelves" aria-controls="house" disabled>
+    <span data-t="moreShelves"></span>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg>
+  </button>
+</div>
 </div>
 
 <main>
@@ -247,7 +271,11 @@ dialog>div{padding:24px 20px 28px;display:grid;gap:14px}
     </div>
   </div>
   <div class="house" id="house">
-    <div class="case" id="shelves"></div>
+    <div class="roof" aria-hidden="true"></div>
+    <div class="shelf-body" role="region" aria-labelledby="shelf-label">
+      <div class="case" id="shelves"></div>
+    </div>
+    <div class="base" aria-hidden="true"></div>
   </div>
 
   <section class="v" id="v-shelf" hidden>
@@ -314,6 +342,7 @@ const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } cat
 /* ---------- Languages ---------- */
 const UI = {
 he:{
+  moreShelves:'עוד מדפים למטה',
   label:'עברית', bh:'ב״ה', title:'הש״ס של אנ״ש רעננה', community:'אנ״ש רעננה', custom:'תקנת כ״ק אדמו״ר הזקן',
   demo:'גרסת ניסיון: השמות לדוגמה, ומה שמסמנים נשמר רק במכשיר הזה',
   sample:['מענדי','לוי','שמואל','יוסי','אברהם','שם לדוגמה בן שרה','משפחה לדוגמה','שם לדוגמה בת רבקה'],
@@ -411,6 +440,7 @@ he:{
   limit:'אפשר עד 6 הקדשות למסכת', ownMark:'אפשר לסמן רק במסכת שלך', invalidMark:'סימון לא תקין', unknown:'פעולה לא מוכרת'
 },
 en:{
+  moreShelves:'More shelves below',
   label:'English', bh:'B"H', title:"The Shas of Anash Ra'anana", community:"Anash Ra'anana", custom:'A practice established by the Alter Rebbe',
   demo:'Demo with sample names. Your progress is saved only on this device.',
   sample:['Mendy','Levi','Shmuel','Yossi','Avraham','Sample name ben Sarah','Sample family','Sample name bat Rivka'],
@@ -508,6 +538,7 @@ en:{
   limit:'Up to 6 dedications per tractate.', ownMark:'You can only mark your own tractate.', invalidMark:'Invalid page mark.', unknown:'Unknown action.'
 },
 fr:{
+  moreShelves:'Encore des étagères plus bas',
   label:'Français', bh:'B"H', title:'Le Shas d\'Anash Raanana', community:'Anash Raanana', custom:'Une pratique instituée par l’Alter Rebbe',
   demo:'Démo avec des noms fictifs. Votre progression reste sur cet appareil.',
   sample:['Mendy','Lévi','Shmuel','Yossi','Avraham','Exemple ben Sarah','Famille exemple','Exemple bat Rivka'],
@@ -605,6 +636,7 @@ fr:{
   limit:'Six dédicaces maximum par traité.', ownMark:'Vous ne pouvez cocher des dapim que dans vos propres traités.', invalidMark:'Coche invalide.', unknown:'Action inconnue.'
 },
 es:{
+  moreShelves:'Más estantes abajo',
   label:'Español', bh:'B"H', title:'El Shas de Anash Raanana', community:'Anash Raanana', custom:'Una práctica instituida por el Alter Rebbe',
   demo:'Versión de prueba con nombres de ejemplo. Tu avance se guarda solo en este dispositivo.',
   sample:['Mendy','Levi','Shmuel','Yossi','Avraham','Nombre de ejemplo ben Sara','Familia de ejemplo','Nombre de ejemplo bat Rivka'],
@@ -744,7 +776,10 @@ $('flags').onclick = e => {
 
 // מיקום כל ספר בתמונת הארון, באחוזים: [שמאל, למעלה, רוחב, גובה] (art/scene.py מייצר)
 const POS = [[77.216,16.019,16.752,7.965],[59.116,15.814,17.545,8.17],[41.414,15.609,17.146,8.375],[23.581,15.917,17.278,8.067],[6.032,15.712,16.994,8.272],[76.587,26.444,17.381,7.965],[58.864,26.239,17.168,8.17],[41.216,26.034,17.093,8.375],[23.632,26.341,17.028,8.067],[6.032,26.136,17.045,8.272],[77.357,36.868,16.611,7.965],[60.224,36.663,16.577,8.17],[42.043,36.458,17.626,8.375],[23.944,36.765,17.543,8.067],[6.032,36.561,17.357,8.272],[76.966,47.292,17.002,7.965],[59.608,47.087,16.802,8.17],[41.808,46.882,17.245,8.375],[24.084,47.19,17.168,8.067],[6.032,46.985,17.497,8.272],[76.547,57.717,17.421,7.965],[58.154,57.512,17.837,8.17],[40.226,57.307,17.372,8.375],[23.317,57.614,16.354,8.067],[6.032,57.409,16.729,8.272],[72.344,68.141,21.625,7.965],[51.292,67.936,20.496,8.17],[28.609,67.731,22.127,8.375],[6.032,68.039,22.022,8.067],[71.48,78.258,22.488,8.272],[49.364,78.566,21.56,7.965],[27.698,78.361,21.111,8.17],[6.032,78.156,21.111,8.375],[72.428,88.887,21.54,8.067],[50.475,88.683,21.398,8.272],[28.886,88.99,21.033,7.965],[6.032,88.785,22.298,8.17]], RATIO = 0.36895;
-for (const k of ['free', 'taken', 'done']) document.documentElement.style.setProperty('--' + k, `url("${new URL((DEMO ? './' : '/') + 'case-' + k + '.webp', document.baseURI)}")`);
+for (const k of ['free', 'taken', 'done', 'roof', 'base']) {
+  const file = k === 'roof' || k === 'base' ? k + '-770.webp' : 'case-' + k + '.webp';
+  document.documentElement.style.setProperty('--' + k, `url("${new URL((DEMO ? './' : '/') + file, document.baseURI)}")`);
+}
 const pen = document.createElement('canvas').getContext('2d');
 // גודל האות: הכי גדול שנכנס בתווית
 const size = (words, w) => { pen.font = '900 100px "Frank Ruhl Libre",David,serif'; return Math.min(words.length > 1 ? 5.4 : 7.6, w * 86 / Math.max(...words.map(x => pen.measureText(x).width))).toFixed(2); };
@@ -839,6 +874,41 @@ function letters() {
   const host = $('dlg').open ? $('dlg') : document.body;
   for (let i = 0; i < 26; i++) { const e = document.createElement('span'); e.className = 'fly'; e.setAttribute('aria-hidden', 'true'); e.textContent = lang === 'he' ? 'אבגדהוזחטיכלמנסעפצקרשת'[i % 22] : '✦'; e.style.left = Math.random() * 94 + 'vw'; e.style.animationDelay = Math.random() * 1.2 + 's'; e.onanimationend = () => e.remove(); host.append(e); }
 }
+/* The bottom of the cue is the visible edge above the dock, including the safe area. */
+const cue = $('scroll-cue'), moreShelves = $('more-shelves');
+function updateCue() {
+  const hide = !S || tab !== 'shelf' || $('dlg').open;
+  if (hide && cue.hidden) return 0;
+  if (cue.hidden !== hide) cue.hidden = hide;
+  const edge = !hide && cue.getBoundingClientRect();
+  const remaining = hide ? 0 : $('house').getBoundingClientRect().bottom - edge.bottom;
+  const show = remaining > 1; // Allow for fractional pixels at the end of a scroll.
+  if (show) {
+    // Sample the same strip of the sky gradient as the page behind the pill.
+    const sky = $('hero').getBoundingClientRect();
+    cue.style.setProperty('--sky-y', sky.top - edge.top + 'px');
+    cue.style.setProperty('--sky-height', sky.height + 'px');
+    document.body.style.setProperty('--cue-clearance', Math.ceil(innerHeight - edge.top + 8) + 'px');
+  } else {
+    document.body.style.removeProperty('--cue-clearance');
+  }
+  if (cue.classList.contains('show') !== show) {
+    cue.classList.toggle('show', show);
+    moreShelves.disabled = !show;
+  }
+  return show ? remaining : 0;
+}
+moreShelves.onclick = () => {
+  const remaining = updateCue();
+  if (remaining) scrollBy({ top: Math.min(innerHeight * .7, remaining),
+    behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth' });
+};
+addEventListener('scroll', updateCue, { passive:true });
+addEventListener('resize', updateCue);
+if ('ResizeObserver' in window) {
+  const observer = new ResizeObserver(updateCue);
+  for (const el of [document.body, $('dock'), $('house')]) observer.observe(el);
+}
 /* ---------- ציור ---------- */
 function shelves() {
   const r = round || 1;
@@ -862,7 +932,7 @@ function draw() {
   $('gift').innerHTML = GIFT(`<b>${t('gift')}</b> <span>${t('edition')}</span> <span>${t('double')}</span>`);
   $('when').hidden = !inSeason || left < 300 || !started;
   $('when').textContent = chalukaDate(noon(toTevet));
-  if (!started) { shelves(); return; }
+  if (!started) { shelves(); updateCue(); return; }
   // מי שיש לו מסכת רואה את הש״ס שלו. ש״ס שהתמלא נשאר מוצג עד שמישהו פותח את הבא
   if (!round || round > S.open && !S.claims.some(c => c.r === round)) round = Math.max(0, ...mine().map(c => c.r)) || (S.open > 1 && !S.claims.some(c => c.r === S.open) ? S.open - 1 : S.open);
   $('brand').textContent = S.name === UI.he.community ? t('community') : S.name;
@@ -893,6 +963,7 @@ function draw() {
   $('pct-b').style.width = cs.length / M.length * 100 + '%';
   $('log-w').hidden = !S.log.length;
   $('log').innerHTML = S.log.slice(0, 12).map(l => `<li><span>${t('log', titleOf(l.m), l.k === 'done')}: <bdi><b>${esc(uname(l.u))}</b></bdi></span></li>`).join('');
+  updateCue();
 }
 const installed = () => matchMedia('(display-mode:standalone)').matches || navigator.standalone === true;
 let ask = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; });
@@ -951,11 +1022,11 @@ function dedicate(id) {
 
 /* ---------- חלונות ---------- */
 let shut = null; // מה לשמור כשחלון נסגר
-function sheet(html) { shut = null; $('dlg-in').innerHTML = html; if (!$('dlg').open) { $('dlg').showModal(); hist('pushState', { tab, sheet: 1 }); } $('dlg').scrollTop = 0; }
+function sheet(html) { shut = null; $('dlg-in').innerHTML = html; if (!$('dlg').open) { $('dlg').showModal(); updateCue(); hist('pushState', { tab, sheet: 1 }); } $('dlg').scrollTop = 0; }
 const close = () => $('dlg').open && $('dlg').close();
 // כפתור ״חזרה״ של הטלפון סוגר חלון, ואחר כך חוזר ללשונית הקודמת
 const hist = (f, s) => { try { history[f](s, ''); } catch {} };
-$('dlg').addEventListener('close', () => { if (shut) { const f = shut; shut = null; f(); } document.body.append($('toast')); for (const x of document.querySelectorAll('.fly')) x.remove(); if (!$('dlg').open && history.state?.sheet) history.back(); });
+$('dlg').addEventListener('close', () => { if (shut) { const f = shut; shut = null; f(); } document.body.append($('toast')); for (const x of document.querySelectorAll('.fly')) x.remove(); if (!$('dlg').open && history.state?.sheet) history.back(); updateCue(); });
 addEventListener('popstate', e => { close(); const t = e.state?.tab; if (t && t !== tab) { tab = t; draw(); scrollTo(0, 0); } });
 $('dlg').onclick = e => { if (e.target === $('dlg') || e.target.closest('[data-x]')) close(); };
 const err = e => { const p = $('dlg-in').querySelector('.err'); p && $('dlg').open ? p.textContent = message(e.message) : toast(() => message(e.message)); };
