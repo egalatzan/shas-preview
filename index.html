@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>הש״ס של אנ״ש רעננה</title>
+<meta name="claude:search" content="Hebrew phone app for dividing the Babylonian Talmud among a community. A realistic 3D bookcase shaped like a three-gabled brick building holds 37 leather-bound tractates; people tap a book to take one, tick off pages, and see the community's progress. Also: chalukat haShas, Shas siyum tracker, learning sign-up.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="בוחרים מסכת, מקבלים אותה במתנה, ומסיימים יחד את כל הש״ס.">
+<meta name="theme-color" content="#17384f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ש״ס אנ״ש רעננה">
+<meta name="shas-demo" content="1"><meta name="robots" content="noindex"><!--app-->
+<meta property="og:title" content="הש״ס של אנ״ש רעננה"><meta property="og:image" content="https://shas.anash-raanana.workers.dev/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:description" content="בוחרים מסכת, מקבלים אותה במתנה, ומסיימים יחד את כל הש״ס.">
+<link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png">
+<!--/app-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#14222c;--soft:#566570;--line:#dbe2e7;--card:#f1f5f8;
+--sky:#17384f;--sky2:#3f7391;--brick:#a5402f;--brick2:#7f2e22;--stone:#f3ead9;--wood:#4a2117;--blue:#2f6d9b;--gold:#f2c14b;--act:#a5402f;--link:#8f3324;--disp:'Frank Ruhl Libre','David',serif}
+:root[data-theme=light]{color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f2534;--ink:#f2f5f7;--soft:#a9bac6;--line:#2b4559;--card:#183447;--act:#c9543f;--link:#ffb3a1;--yechi:#f2c14b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f2534;--ink:#f2f5f7;--soft:#a9bac6;--line:#2b4559;--card:#183447;--act:#c9543f;--link:#ffb3a1;--yechi:#f2c14b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Assistant,Arial,sans-serif;overflow-x:clip;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--disp);line-height:1.1;margin:0}h2{font-size:32px}h3{font-size:22px}p{margin:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px;min-width:44px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.go{background:var(--act);color:#fff;font-weight:700;border-radius:14px;padding:12px 20px;font-size:18px;width:100%}
+.alt{border:2px solid var(--line);font-weight:700;border-radius:14px;padding:10px 18px;width:100%}
+.txt{color:var(--link);font-weight:700;text-decoration:underline;padding:8px}
+.go:disabled{opacity:.6}
+input{width:100%;height:50px;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg)}
+label{display:block;font-weight:700;margin-bottom:12px}label input{margin-top:4px;font-weight:400}
+.soft{color:var(--soft)}.err{color:var(--link);font-weight:700;min-height:1.5em}
+.col{display:grid;gap:12px}
+
+/* הארון */
+#hero{--mist:#d8e6ef;position:relative;isolation:isolate;display:grid;grid-template-columns:100%;grid-template-areas:"mast" "main" "foot";
+  background:linear-gradient(#0a2b50,#33305c 360px,#71384d 920px,#914d38 1440px)}
+#hero::before{content:"";position:absolute;inset:0 0 auto;height:220px;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(circle at 3% 118px,#ffffff70 .7px,transparent 1px),
+    radial-gradient(circle at 9% 57px,#ffffff99 .9px,transparent 1.2px),
+    radial-gradient(circle at 14% 195px,#ffffff73 .6px,transparent 1px),
+    radial-gradient(circle at 21% 28px,#ffffff60 .7px,transparent 1px),
+    radial-gradient(circle at 28% 154px,#ffffff87 .8px,transparent 1.1px),
+    radial-gradient(circle at 34% 73px,#ffffffac .9px,transparent 1.2px),
+    radial-gradient(circle at 43% 211px,#ffffff66 .6px,transparent 1px),
+    radial-gradient(circle at 52% 39px,#ffffff75 .7px,transparent 1px),
+    radial-gradient(circle at 58% 112px,#ffffff94 .8px,transparent 1.1px),
+    radial-gradient(circle at 66% 180px,#ffffff69 .7px,transparent 1px),
+    radial-gradient(circle at 73% 65px,#ffffff87 .6px,transparent 1px),
+    radial-gradient(circle at 83% 132px,#ffffffa6 .8px,transparent 1.2px),
+    radial-gradient(circle at 91% 90px,#ffffff63 .7px,transparent 1px),
+    radial-gradient(circle at 97% 201px,#ffffff91 .8px,transparent 1.1px)}
+header,.top,.controls{width:calc(100% - 40px);max-width:560px;margin-inline:auto;color:#fff}
+header{grid-area:mast;display:flex;justify-content:space-between;align-items:center}
+.bh{font:700 15px/1.2 var(--disp);color:var(--mist)}.brand{display:none}
+#flags{display:flex}#flags button{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:8px}
+#flags svg{width:20px;height:14px;border-radius:3px;overflow:hidden;opacity:.6;box-shadow:0 0 0 1px #ffffff59}
+#flags [aria-pressed=true] svg{opacity:1;outline:1px solid var(--gold);outline-offset:3px}
+main{grid-area:main;display:grid;grid-template-columns:100%;grid-template-areas:"head" "controls" "house" "view"}
+.top{grid-area:head;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 16px;margin-top:8px}
+.top h1{font-size:clamp(26px,7vw,32px);font-weight:900;text-wrap:balance}
+.top p{color:var(--mist);font-size:15px;line-height:1.25}
+#gname{margin-top:8px}.when{grid-column:1/-1}
+.days{text-align:center;text-wrap:balance;width:96px;min-width:min-content;background:var(--gold);color:#3a2414;border:1px solid #ffe39b;border-radius:16px;padding:8px;font:600 15px/1.15 Assistant,Arial,sans-serif}
+.days b{display:block;white-space:nowrap;font:900 32px/1 var(--disp)}
+.controls{grid-area:controls;display:grid;margin-bottom:24px}
+.choose{display:grid;gap:8px}
+#hero.away :is(.controls,.when){display:none}
+.house{grid-area:house;position:relative;align-self:start;width:calc(100% - 40px);max-width:520px;margin-inline:auto}
+.house:not(.crop)::before{content:"";position:absolute;inset:auto 2% -8px;height:24px;border-radius:50%;background:#130e1c80;filter:blur(10px);pointer-events:none}
+.case{position:relative;aspect-ratio:0.36895;background:var(--free) 0 0/100% 100%;container-type:inline-size}
+.crop{aspect-ratio:1.52;overflow:hidden;pointer-events:none}
+.book{position:absolute;padding:0;border-radius:4px;color:#ffe9c4;transition:transform .15s}
+.book.t{background-image:var(--taken)}.book.d{background-image:var(--done)}
+.book b{position:absolute;inset:11.5% 0 33.5%;display:grid;place-content:center;text-align:center;font-family:var(--disp);font-weight:900;line-height:1.02;white-space:nowrap;text-shadow:0 1px 2px #000}
+.book small{position:absolute;inset:67% 6% 7%;display:grid;place-content:center;font:700 3.5cqi/1 Assistant,Arial,sans-serif;color:#fff;text-shadow:0 1px 3px #000,0 0 2px #000;white-space:nowrap;overflow:hidden}
+.book.dim{opacity:.28}
+.book.me{outline:3px solid #fff;outline-offset:1px}
+.book:focus-visible{outline:3px solid var(--gold);outline-offset:2px;z-index:3}
+.book:hover{transform:translateY(-3px)}
+.yechi{padding:5px 8px calc(9px + env(safe-area-inset-bottom,0px));text-align:center;font:700 clamp(15px,4vw,17px)/1.2 var(--disp);color:var(--yechi,#8a5a00);border-top:1px solid var(--line)}
+.shelf-base{display:grid;gap:16px}
+.key{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;color:var(--soft);font-size:15px}
+.key span{display:flex;align-items:center;gap:8px}
+.key i{display:block;width:10px;height:16px;border-radius:2px}
+.bar{height:16px;border-radius:8px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);border-radius:8px}
+.big{font:900 44px/1 var(--disp)}
+.rounds{display:flex;gap:8px;overflow-x:auto}.rounds button,.chips button{border:2px solid var(--line);border-radius:22px;padding:0 16px;flex:none;font-weight:700}
+.rounds .on,.chips .on{background:var(--ink);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{max-width:100%}
+
+.pick{margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.pick p{font:700 21px/1.2 var(--disp);text-wrap:balance}
+.pick .go{width:auto;max-width:50%;flex:none;background:var(--gold);color:#3a2414;font-size:16px;padding:8px 16px;line-height:1.2}
+
+/* המסכתות שלי */
+.mine{background:var(--card);border-radius:18px;padding:16px}
+.mine .actions{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-top:12px}
+.actions .go,.actions .alt,.actions .txt{font-size:16px;line-height:1.2;padding-inline:6px;min-height:44px}
+.actions .go{flex:1.5}.actions .txt{flex:1;min-width:44px;display:grid;place-items:center;text-align:center}
+@media(min-width:600px){.actions .alt{flex:1}}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin-top:12px}
+.pages button{border-radius:9px;background:var(--bg);border:1.5px solid var(--line);font-family:var(--disp);font-weight:700;padding:0}
+.pages .y{background:var(--gold);border-color:var(--gold);color:#3a1a12}
+.list{list-style:none;margin:0;padding:0}.list li{padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.quotes{display:grid;gap:24px;border-inline-start:2px solid #f2c14b80;padding-inline-start:16px}
+.say{margin:0}.say q{display:block;text-wrap:pretty;quotes:none;font:500 18px/1.45 var(--disp)}
+.say cite{display:block;font-style:normal;font-size:15px;line-height:1.4;color:var(--soft);margin-top:8px}
+.party blockquote{margin:10px 0 14px}.party q{display:block;quotes:none;font:700 22px/1.35 var(--disp)}.party cite{display:block;font-style:normal;font-size:15px;opacity:.85;margin-top:8px}
+.gift{display:flex;align-items:center;gap:10px;font-weight:700;line-height:1.35}.gift svg{width:26px;height:26px;flex:none;fill:none;stroke:var(--gold);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#gift{margin-top:16px;padding:14px 16px;gap:16px;align-items:flex-start;border-radius:16px;background:rgb(255 255 255 / 8%);font-size:16px;font-weight:400;line-height:1.3}
+#gift svg{width:24px;height:24px}#gift b{color:var(--gold);font-weight:700}
+#gift>span{text-wrap:pretty}
+:root[dir=rtl] #gift b{display:block}
+#gift span span:last-child{display:block;font-size:15px;opacity:.8}
+.mates{border:2px solid var(--gold);border-radius:16px;padding:12px 16px;margin:0;display:grid;gap:4px}.mates legend{font:700 19px/1.2 var(--disp);padding:0 6px}.mates label{display:flex;align-items:center;gap:12px;margin:0;min-height:48px;cursor:pointer}.mates input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--act)}.mates small{font-weight:400;font-size:15px;color:var(--soft)}
+.len{display:flex;gap:8px;align-items:center;font-size:15px;line-height:1.2}
+.len span{color:var(--mist);text-wrap:balance}
+.len button{position:relative;isolation:isolate;height:44px;border-radius:24px;padding:0 8px;font-weight:600;flex:none;white-space:nowrap}
+.len button::before{content:"";position:absolute;inset:4px 0;border-radius:24px;border:1px solid #ffffff80;z-index:-1}
+.len .on{color:#3a2414}
+.len .on::before{background:var(--gold);border-color:var(--gold)}
+#dlg .rebbe{margin:0}#dlg .gift{margin:10px 0;color:var(--ink)}
+.rebbe{margin:26px 0 0;padding:18px;border-radius:16px;background:var(--card);border-inline-start:4px solid var(--gold)}.rebbe q{display:block;quotes:none;font:700 23px/1.35 var(--disp)}.rebbe cite{display:block;font-style:normal;font-size:15px;color:var(--soft);margin-top:8px}.why .rebbe{margin:0}
+.quote{font:700 clamp(25px,6.4vw,34px)/1.3 var(--disp)}
+.goal{display:grid;gap:8px;color:var(--mist);font-size:15px;line-height:1.25}
+.goal div{height:8px;border-radius:8px;background:#ffffff30;overflow:hidden}.goal i{display:block;height:100%;border-radius:8px;background:var(--gold);transition:width .8s}
+.book.new{animation:glow 1.1s ease-in-out 4;z-index:2}@keyframes glow{50%{box-shadow:0 0 30px 12px #ffd36b;transform:scale(1.09)}}
+.ded{list-style:none;margin:0;padding:0;display:grid;gap:6px}.ded li{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border-radius:12px;padding:8px 14px}.ded button{min-width:44px;font-weight:700;color:var(--link)}
+.dedline{color:var(--soft);font-size:15px;margin-top:6px}
+.sep{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:15px;margin:16px 0}.sep:before,.sep:after{content:"";flex:1;height:1px;background:var(--line)}
+.life,.ner{border-radius:16px;padding:4px 18px 16px;background:var(--card)}.ner{background:#17384f;color:#f3ead9}.ner h4{display:flex;align-items:center;gap:8px}.ner svg{width:20px;height:26px;flex:none}
+.ded .sep{background:none;padding:0;margin:4px 0;border-radius:0}.kinds .sep{margin:8px 0}
+.board h4{margin:14px 0 4px;font:700 19px/1.2 var(--disp)}.board p{line-height:1.8}
+.party{background:var(--brick2);color:#fff;border-radius:18px;padding:22px 20px;display:grid;gap:8px}.party h3{font-size:28px;color:var(--gold)}
+.why section{padding:22px 0;border-bottom:1px solid var(--line)}.why h3{margin-bottom:6px;font-size:25px}
+section.v{grid-area:view;display:grid;gap:16px;background:var(--bg);padding:24px max(20px,(100% - 560px)/2) calc(136px + env(safe-area-inset-bottom,0px))}
+#v-shelf{gap:40px}
+
+.dock{position:fixed;inset:auto 0 0;background:var(--bg);z-index:5}
+nav[hidden]+.yechi{display:none}
+nav{border-top:1px solid var(--line);display:flex;justify-content:center}
+nav button{flex:0 0 min(25%,150px);height:62px;padding-inline:2px;color:var(--soft);font-weight:700;font-size:15px;line-height:1.2;display:grid;justify-items:center;align-content:center;gap:2px}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current=page]{color:var(--yechi,#8a5a00)}
+
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(520px,100%);max-width:100%;margin:auto auto 0;border-radius:24px 24px 0 0;max-height:92dvh;overflow:auto}
+dialog::backdrop{background:#0a1a26b8}
+dialog>div{padding:24px 20px 28px;display:grid;gap:14px}
+@media(min-width:620px){dialog{margin:auto;border-radius:24px}}
+#toast{position:fixed;inset:auto 16px 112px;margin:auto;width:fit-content;max-width:440px;background:var(--ink);color:var(--bg);font-weight:700;border-radius:14px;padding:12px 18px;z-index:9;text-align:center}
+.demo{background:var(--stone);color:#3a1a12;text-align:center;font-size:15px;line-height:1.2;padding:8px 20px}
+.fly{position:fixed;top:-60px;font:900 34px/1 var(--disp);color:var(--gold);pointer-events:none;z-index:2147483647;animation:fall 3.4s linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(200deg)}}
+@media(max-width:1023.98px){
+  #hero.away .house{display:none}
+  #hero.away .top{margin-bottom:16px}
+}
+@media(min-width:700px){
+  .top{margin-top:16px}.top h1{font-size:34px}.top p{font-size:17px}.top .when{font-size:16px}
+  .days{width:120px;padding:16px 8px}.days b{font-size:40px}
+  #gift{margin-top:24px;font-size:17px}#gift b{display:block}
+  .pick p{font-size:24px}.len button{padding-inline:16px}
+}
+@media(min-width:1024px){
+  #hero{min-height:100vh;grid-template-rows:56px 1fr auto}
+  header{width:100%;max-width:none;padding-inline:max(24px,(100% - 1072px)/2);border-bottom:1px solid #ffffff38}
+  .bh{display:grid;gap:8px;max-width:220px}
+  .brand{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:600 16px/1.1 Assistant,Arial,sans-serif;color:#fff}
+  .dock{display:contents;position:static}
+  nav{grid-area:mast;justify-self:center;gap:8px;border:0}
+  nav button{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;height:100%;padding-inline:16px;color:var(--mist);border-bottom:2px solid transparent;font-size:16px}
+  nav svg{width:20px;height:20px}
+  nav [aria-current=page]{color:var(--gold);border-color:currentColor}
+  .yechi{grid-area:foot;margin-top:40px;padding:16px;color:var(--mist);border-color:#ffffff38}
+  main{width:100%;max-width:1120px;margin-inline:auto;padding-inline:24px;column-gap:72px;grid-template-columns:minmax(0,1fr) 480px;
+    grid-template-areas:"head house" "controls house" "view house" "view base";grid-template-rows:auto auto 1fr auto}
+  .top,.controls,.house{width:100%}
+  .top{margin-top:48px;gap:8px 16px}.top h1{font-size:44px}
+  .top .when{grid-column:1}
+  .days{grid-column:2;grid-row:1/3}.days b{font-size:44px}
+  #hero.away .top h1{font-size:26px}
+  #hero.away .days{padding:8px}#hero.away .days b{font-size:32px}
+  .house{margin-top:24px}
+  section.v{align-self:start;padding:24px;margin-top:24px;border-radius:16px}
+  #v-shelf{display:contents}
+  .shelf-base{grid-area:base;align-self:start;margin-top:24px;color:#fff}
+  .key{color:#fff}.key i{outline:1px solid #ffffff73}
+  .rounds button{border:1px solid #ffffff80}.rounds .on{background:var(--gold);color:#3a2414;border-color:var(--gold)}
+  .quotes{grid-area:view;align-self:start;margin-top:24px;color:#fff}
+  .say cite{color:var(--mist)}
+  #toast{bottom:24px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.book.new{animation:none}.fly{display:none}}
+</style>
+</head>
+<body>
+<div class="demo" id="demo" hidden data-t="demo"></div>
+
+<div id="hero">
+<header>
+  <div class="bh"><span id="bh" data-t="bh"></span><span class="brand" id="brand" data-t="community"></span></div>
+  <div id="flags">
+    <button type="button" data-lang="he" lang="he" aria-label="עברית" aria-pressed="true">
+      <svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#fff" d="M0 0h24v16H0z"/><path fill="#0038b8" d="M0 1.5h24v2H0zM0 12.5h24v2H0z"/><path fill="none" stroke="#0038b8" stroke-width=".8" d="m12 4.6 3 5.1H9zM12 11.4l3-5.1H9z"/></svg>
+    </button>
+    <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">
+      <svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40m0-40L0 40"/><path fill="#c8102e" d="M0 0v3.2L25 20h5ZM60 0h-5L30 16.8V20ZM60 40v-3.2L35 20h-5ZM0 40h5L30 23.2V20Z"/><path stroke="#fff" stroke-width="12" d="M0 20h60M30 0v40"/><path stroke="#c8102e" stroke-width="7" d="M0 20h60M30 0v40"/></svg>
+    </button>
+    <button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">
+      <svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#002654" d="M0 0h8v16H0z"/><path fill="#fff" d="M8 0h8v16H8z"/><path fill="#ed2939" d="M16 0h8v16h-8z"/></svg>
+    </button>
+    <button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">
+      <svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#aa151b" d="M0 0h24v16H0z"/><path fill="#f1bf00" d="M0 4h24v8H0z"/></svg>
+    </button>
+  </div>
+</header>
+<div class="dock">
+<nav id="nav" hidden>
+  <button data-v="shelf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4zM8 4h4v16H8zM13 5l4-1 4 15-4 1z"/></svg><span data-t="shelf"></span></button>
+  <button data-v="mine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span data-t="mine"></span></button>
+  <button data-v="all"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 5a3.500 3.500 0 010 6.500M18 14.500c2.500.8 4 2.700 4 5.500"/></svg><span data-t="all"></span></button>
+  <button data-v="why"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.100 9a3 3 0 015.800 1c0 2-2.900 2.700-2.900 4M12 17.200v.1"/></svg><span data-t="why"></span></button>
+</nav>
+<footer class="yechi" lang="he" dir="rtl">יחי אדוננו מורנו ורבינו מלך המשיח לעולם ועד</footer>
+</div>
+
+<main>
+  <div class="top">
+    <div><h1 data-t="title"></h1><p id="gname" data-t="custom"></p></div>
+    <div class="days" id="days" hidden></div>
+    <p class="when" id="when" hidden></p>
+  </div>
+  <div class="controls">
+    <p class="gift" id="gift" hidden></p>
+    <div class="choose">
+      <div class="pick" id="pick" hidden><p id="free"></p><button class="go" id="b-next" hidden data-t="nextRound"></button></div>
+      <div class="goal" id="goal" hidden><div><i id="goal-b"></i></div><span id="goal-t"></span></div>
+      <div class="len" id="len" hidden><span data-t="length"></span><button data-l="0" data-t="short"></button><button data-l="1" data-t="medium"></button><button data-l="2" data-t="long"></button></div>
+    </div>
+  </div>
+  <div class="house" id="house">
+    <div class="case" id="shelves"></div>
+  </div>
+
+  <section class="v" id="v-shelf" hidden>
+    <div class="shelf-base">
+      <div class="key"><span><i style="background:#7a4526"></i><span data-t="free"></span></span><span><i style="background:var(--blue)"></i><span data-t="taken"></span></span><span><i style="background:var(--gold)"></i><span data-t="done"></span></span></div>
+      <div class="rounds" id="rounds" hidden></div>
+    </div>
+    <div class="quotes">
+      <blockquote class="say" id="say"><q data-t="shortQuote"></q><cite data-t="shortSource"></cite></blockquote>
+      <blockquote class="say" id="say-more"><q data-t="longQuote"></q><cite data-t="longSource"></cite></blockquote>
+    </div>
+  </section>
+
+  <section class="v" id="v-load" hidden><h2 id="load-t" role="status" data-t="loading"></h2><button class="go" id="b-retry" hidden data-t="retry"></button></section>
+  <section class="v" id="v-start" hidden>
+    <h2 data-t="startTitle"></h2>
+    <p data-t="startText"></p>
+    <form class="col" id="f-new"><label><span data-t="where"></span><input id="new-name" maxlength="40" autocomplete="off"></label><button class="go" data-t="create"></button></form>
+    <form class="col" id="f-open"><label><span data-t="existing"></span><input id="open-code" maxlength="12" dir="ltr" autocomplete="off"></label><button class="alt" data-t="enter"></button></form>
+    <p class="err" id="start-err" role="alert"></p>
+  </section>
+
+  <section class="v" id="v-mine" hidden></section>
+
+  <section class="v" id="v-all" hidden>
+    <div><p class="big" id="pct"></p><p id="pct-t"></p></div>
+    <div class="bar"><i id="pct-b"></i></div>
+    <button class="go" id="b-share" data-t="invite"></button>
+    <button class="alt" id="b-copy" data-t="copyLink"></button>
+    <div class="party"><h3 data-t="party"></h3><blockquote><q data-t="partyQuote"></q><cite data-t="partySource"></cite></blockquote><p data-t="partyText"></p></div>
+    <div class="board" id="ded-w"><h3 data-t="board"></h3><p class="soft" id="ded-t"></p><div id="deds"></div></div>
+    <div id="log-w"><h3 data-t="news"></h3><ul class="list" id="log"></ul></div>
+  </section>
+
+  <section class="v why" id="v-why" hidden>
+    <p class="quote" data-t="annualQuote"></p>
+    <p class="soft" data-t="annualSource"></p>
+    <blockquote class="rebbe"><q data-t="localQuote"></q><cite data-t="localSource"></cite></blockquote>
+    <div>
+      <section><h3 data-t="shareTitle"></h3><p data-t="shareText"></p></section>
+      <section><h3 data-t="noTime"></h3><p id="why-t"></p></section>
+      <section><h3 data-t="yearTitle"></h3><p data-t="yearText"></p></section>
+      <section><h3 data-t="torah"></h3><p data-t="torahText"></p></section>
+      <section><h3 data-t="learn"></h3><p data-t="learnText"></p></section>
+      <section><h3 data-t="missed"></h3><p data-t="missedText"></p></section>
+    </div>
+    <div class="party"><h3 data-t="party"></h3><blockquote><q data-t="partyQuote"></q><cite data-t="partySource"></cite></blockquote><p data-t="partyText"></p></div>
+    <button class="go" id="b-pick" data-t="pick"></button>
+  </section>
+</main>
+
+</div>
+
+<dialog id="dlg"><div id="dlg-in"></div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script type="module">
+import { M, TOTAL, KINDS, act, view, create, count, isDone, code } from './core.js';
+{
+const DEMO = !!document.querySelector('meta[name=shas-demo]');
+const $ = i => document.getElementById(i);
+const esc = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+/* ---------- Languages ---------- */
+const UI = {
+he:{
+  label:'עברית', bh:'ב״ה', title:'הש״ס של אנ״ש רעננה', community:'אנ״ש רעננה', custom:'תקנת כ״ק אדמו״ר הזקן',
+  demo:'גרסת ניסיון: השמות לדוגמה, ומה שמסמנים נשמר רק במכשיר הזה',
+  sample:['מענדי','לוי','שמואל','יוסי','אברהם','שם לדוגמה בן שרה','משפחה לדוגמה','שם לדוגמה בת רבקה'],
+  shortQuote:'״כאילו כל אחד ואחד מהם התחיל וגמר כל הש״ס״',
+  shortSource:'(אגרות קודש, חלק י, עמ׳ שכא)',
+  longQuote:'״ויהי רצון אשר ע״י קיום תקנה זו של בעל ההילולא, הנה שרש נשמתו יאיר אור ושפע רב זכותו להגן מגן נפשנו עליו ועל כל ישראל…״',
+  longSource:'הרבי מה״מ שליט״א, במכתב לכ״ד טבת תשי״א (אגרות קודש, חלק ד, עמ׳ קכו-קכז)',
+  participantsSource:'הרבי מה״מ שליט״א, על המשתתפים בחלוקת הש״ס (אגרות קודש, חלק י, עמ׳ שכא)',
+  blessing:'״השי״ת יברך את כל המשתתפים בחלוקת הש״ס ואת ב״ב בכל הצריך להם בבני חי ומזוני רויחא״',
+  blessingSource:'הרבי הריי״צ, ח״י טבת תש״ט (אגרות קודש שלו, חלק י, עמ׳ סא-סב)',
+  days:n=>n===1?'יום לסיום הש״ס':'ימים לסיום הש״ס', today:'היום', siyum:'סיום הש״ס',
+  date:(year,day,today)=>today?'היום כ״ד טבת, יום החלוקה!':`החלוקה: כ״ד טבת ${year}, ${day} למניינם`,
+  gift:'מתנה מיוחדת לכל משתתף בחלוקה', edition:'המסכת שיבחר, במהדורת קורן שטיינזלץ', double:'(לקחתם שתיים? יש כפל מבצעים!)',
+  nextRound:'פותחים ש״ס נוסף', length:'מחפשים מסכת', short:'קצרה', medium:'בינונית', long:'ארוכה',
+  loading:'פותחים את הארון…', retry:'לנסות שוב', badLink:'הקישור לא שלם. בקשו אותו שוב מהקבוצה.', unavailable:'אין חיבור כרגע',
+  startTitle:'לכל אחד מסכת. לכולם ש״ס.', startText:'לומדים מסכת אחת, ושותפים בכל הש״ס.',
+  where:'איפה פותחים חלוקה?', city:'שם העיר או הקהילה', create:'פתיחת חלוקה חדשה', existing:'כבר יש חלוקה? קוד החלוקה', enter:'כניסה',
+  free:'פנויה', taken:'נלקחה', done:'הסתיימה', invite:'הזמנת חברים בוואטסאפ', copyLink:'העתקת הקישור',
+  party:'ובסוף: סיום אחד, מפואר',
+  partyQuote:'״ומנהגן של ישראל בשמחה יתרה בסיום הש״ס מבסיום מסכתא״',
+  partySource:'הרבי מה״מ שליט״א, במכתב לכ״ד טבת תשי״א, בהערה (אגרות קודש, חלק ד, עמ׳ קכו-קכז)',
+  partyText:'בעזרת השם, כשנסיים את הש״ס נחגוג כולנו יחד באירוע גדול, עם המשפחות והחברים. מי שלקח מסכת, זה הסיום שלו.',
+  board:'לוח ההקדשות', news:'מה חדש',
+  annualQuote:'״לגמור כל הש״ס בכל שנה ושנה ובכל עיר ועיר״',
+  annualSource:'כ״ק אדמו״ר הזקן, אגרת הקודש, סוף ספר התניא',
+  localQuote:'״ולהשתדל בחלוקת הש״ס במקומו ומחנו״',
+  localSource:'בקשת הרבי מה״מ שליט״א, במכתב לקראת כ״ד טבת תשי״א (אגרות קודש, חלק ד, עמ׳ קכו-קכז)',
+  shareTitle:'מסכת אחת שלך, ש״ס שלם שלך',
+  shareText:'הרבי כותב שכל מי שמשתתף בחלוקה, הרי זה ״כאילו כל אחד ואחד מהם התחיל וגמר כל הש״ס״ (אגרות קודש, חלק י, עמ׳ שכא).',
+  noTime:'אין לי זמן', time:(h,m)=>h?`יש גם מסכתות קצרות. הוריות: 13 דפים, ${h}. מגילה: 31 דפים, ${m}.`:'יש גם מסכתות קצרות. הוריות, למשל: 13 דפים.',
+  yearTitle:'שנה אחת במקום שנים', yearText:'לבד, סיום הש״ס לוקח שנים רבות. יחד מסיימים אותו כל שנה.',
+  torah:'בוחרים בעול תורה', torahText:'״כל המקבל עליו עול תורה, מעבירין ממנו עול מלכות ועול דרך ארץ״ (אבות ג, ה).',
+  learn:'לומדים ומקדישים', learnText:'כל מסכת אפשר להקדיש לרפואה או להצלחה, ולהבדיל בין חיים לחיים, לעילוי נשמת. ובסיום הש״ס, בעזרת השם, נזכיר את כל השמות שנוספו במשך הלימוד.',
+  missed:'לא הספקתם בי״ט כסלו?', missedText:'החלוקה נהוגה בי״ט כסלו. בליובאוויטש, מתרס״ג ועד תשי״ג, חילקו בכ״ד טבת, יום ההילולא של אדמו״ר הזקן. ומי שמאחר, מצטרף בהקדם האפשרי.',
+  pick:'לבחירת מסכת', menu:'תפריט', shelf:'הארון', mine:'שלי', all:'ביחד', why:'למה', details:'פרטים',
+  pace:(k,n)=>k>=2?`דף אחד כל ${k===2?'יומיים':k+' ימים'}`:k===1?'דף אחד ביום':`${n} דפים ביום`, overdue:'משלימים בהקדם',
+  tractates:(n,list)=>(n>1?'מסכתות ':'מסכת ')+list, dapim:n=>n===1?'דף אחד':`${n} דפים`, mineSpine:'שלי', finished:'סיימנו!', round:n=>`ש״ס ${gem(n)}׳`,
+  full:'כל הש״ס חולק! עכשיו לומדים', last:'נשארה מסכת אחת. מי לוקח?', tap:'נוגעים בספר, והמסכת שלכם',
+  goal:(n,next)=>!n?'הספר הראשון בארון מחכה. מי פותח?':!next?'הש״ס כולו חולק. אשריכם!':`${n===1?'מסכת אחת כבר חולקה':n+' כבר חולקו'}. עוד ${next-n===1?'אחת':next-n} ${next===37?'וכל הש״ס מחולק!':next===19?'ועברנו את החצי!':'ומגיעים ל־'+next+'.'}`,
+  dedAll:'בסיום הש״ס, בעזרת השם, נזכיר את כולם.', dedNone:'עוד אין הקדשות. אפשר להקדיש כל מסכת לרפואה או להצלחה, ולהבדיל בין חיים לחיים, לעילוי נשמת.',
+  of:(n,total)=>`${n} מתוך ${total}`,
+  progress:(n,f,d,total)=>`מסכתות כבר חולקו. ${f===1?'אחת כבר הסתיימה. ':f?f+' כבר הסתיימו. ':''}${d===1?'נלמד דף אחד':d?'נלמדו '+d+' דפים':''}${d?' מתוך '+total+'.':'הדף הראשון מחכה. מי מתחיל?'}`,
+  log:(m,done)=>`${done?'סיום ':''}מסכת ${m}`,
+  home:'להוסיף למסך הבית', homeText:'ככה המסכת שלך תמיד בנגיעה אחת.',
+  ios:'נוגעים בכפתור השיתוף של הדפדפן (ריבוע עם חץ למעלה), ואז ב״הוספה למסך הבית״.',
+  android:'פותחים את תפריט הדפדפן (שלוש נקודות), ואז ״הוספה למסך הבית״.', ok:'הבנתי',
+  noChoice:'עוד לא בחרת מסכת', noChoiceText:'בוחרים ספר מהארון, וכאן מסמנים כל דף שלמדת.',
+  toShelf:'לארון', haveCode:'יש לי קוד אישי', myList:n=>`המסכתות של ${n}`,
+  ahead:'הקדמת את הקצב, יישר כוח!', behind:'קצת מאחור? דף אחד היום, וחוזרים לקצב.',
+  oneLeft:'נשאר דף אחד לסיום!', remaining:(n,p)=>`נשארו ${n} דפים. ${p?'הקצב: '+p+', עד י״ט כסלו.':'עוד לא מאוחר, משלימים.'}`,
+  completed:m=>`הדרן עלך מסכת ${m}! אשריך.`, learned:n=>`למדתי את דף ${n}`, openDaf:n=>`פתיחת דף ${n}`, daf:n=>`דף ${n}`,
+  close:'סגירה', pages:'כל הדפים', editDed:'עריכת ההקדשה', dedicate:'הקדשת הלימוד', calendar:'תזכורת ביומן', release:'שחרור המסכת',
+  addMate:m=>`מסכת ${m} באותו ספר. לצרף?`, empty:'עוד אין לך מסכת. הארון מחכה.',
+  offline:'הסימונים נשמרו בטלפון, ויישלחו כשיהיה חיבור.', another:'לקחת עוד מסכת', myCode:'הקוד האישי שלי',
+  kinds:KINDS, separate:'ולהבדיל בין חיים לחיים',
+  dedication:m=>`הקדשת מסכת ${m}`, dedText:'הלימוד שלך, לזכות מי שיקר לך. בסיום הש״ס, בעזרת השם, נזכיר את כל השמות.',
+  name:'שם', example:'למשל: יוסף בן שרה', add:'הוספה', publicNames:'השמות מוצגים לכל מי שיש לו את הקישור.', finish:'סיום',
+  remove:'הסרה', removeName:n=>`הסרת ${n}`, added:'נוסף. תהיה זכות גדולה',
+  tractate:m=>`מסכת ${m}`, by:p=>`לסיום עד י״ט כסלו: <b>${p}</b>`,
+  ownGift:(m,list)=>`מסכת ${m} נמצאת באותו ספר עם ${list}, אז היא כבר תהיה אצלך בבית!`,
+  bookGift:(m,two)=>`לוקחים את מסכת ${m}, ומקבלים אותה במתנה, במהדורת קורן שטיינזלץ${two?', בשני כרכים':''}.`,
+  sameVolume:(n,list)=>`באותו ספר ${n>1?'נמצאות':'נמצאת'} גם ${list}!`,
+  optional:'רוצים לצרף? לא חובה', atHome:n=>`${n>1?'הן כבר יהיו':'היא כבר תהיה'} אצלך בבית, באותו ספר.`,
+  also:m=>`גם מסכת ${m}`, enough:'גם מסכת אחת זה נפלא.', take:list=>`לקחת את ${list}`, back:'חזרה לארון',
+  yours:'המסכת שלך', takenBy:'נלקחה', bookDone:'המסכת הסתיימה. אשריהם ישראל!',
+  bookProgress:(k,d)=>`נלמדו ${k} מתוך ${d} דפים`, mark:'לסימון דפים', releaseOthers:'שחרור המסכת לאחרים',
+  sum:(d,p)=>`ביחד ${d} דפים${p?', '+p:''}.`, wait:'רגע…',
+  confirm:m=>`לשחרר את מסכת ${m}?`, confirmText:'היא תחזור לארון, ומישהו אחר יוכל לקחת אותה. הסימונים וההקדשות יימחקו.',
+  keep:'להשאיר', yesRelease:'כן, לשחרר', returned:m=>`מסכת ${m} חזרה לארון`,
+  justTaken:m=>`מסכת ${m} נלקחה הרגע`, beaten:'מישהו הקדים אותך. יש עוד ספרים יפים בארון.', chooseAnother:'לבחור מסכת אחרת',
+  praise:n=>n===1?'מעכשיו יש לך חלק בכל הש״ס.':n===2?'שתי מסכתות! גם הרבי לקח שתיים בחלוקה של תשי״ב: סוכה וסנהדרין.':n<5?`${n} מסכתות! הקהילה מתקדמת בזכותך.`:`${n} מסכתות! עמוד התווך של הש״ס של אנ״ש רעננה.`,
+  allTaken:'חילקנו את כל הש״ס!', claimed:(n,list)=>`${list} שלך!`,
+  lost:(list,taken)=>`את ${list} ${taken?'כבר לקח מישהו אחר':'לא הצלחנו לצרף. אפשר לנסות שוב מהארון'}.`,
+  takenCount:k=>k===1?'הראשונה בחלוקה!':`${k} מתוך 37 כבר חולקו.`,
+  finishPace:p=>`הקצב: <b>${p}</b>, ומסיימים עד י״ט כסלו. `, celebrate:'אחר כך, בעזרת השם, חוגגים כולנו בסיום מפואר.',
+  yourGift:(list,same,two)=>`מתנה לך: ${list}${same?' בספר אחד':two?' בשני כרכים':''}, במהדורת קורן שטיינזלץ!`,
+  dedicateNow:'להקדיש את הלימוד', tell:'לספר לחברים', inviteOne:'להזמין חבר לקחת מסכת', begin:'מתחילים ללמוד',
+  shareFull:(s,list)=>`חילקנו את כל הש״ס של ${s}! לקחתי את ${list}.`,
+  shareClaim:(s,list,gift)=>`לקחתי את ${list} בחלוקת הש״ס של ${s}. איזו מסכת שלך?${gift?' כל אחד בוחר מסכת ומקבל אותה במתנה.':''}`,
+  welcome:'נעים להכיר', publicName:'השם מוצג לכל מי שיש לו את הקישור לחלוקה.', fullName:'שם פרטי ושם משפחה', registered:'כבר נרשמתי, יש לי קוד אישי',
+  withCode:'כניסה עם קוד', codeText:'הקוד האישי נמצא במכשיר שבו נרשמת, בלשונית ״שלי״. גבאי מזין כאן את קוד הגבאי.',
+  code:'קוד', asGabbai:'נכנסת כגבאי: אפשר לשחרר כל מסכת', welcomeBack:'ברוך שובך!',
+  copy:'העתקה', copied:'הועתק', copyError:'לא הצלחתי להעתיק. אפשר לסמן ולהעתיק ידנית', demoLink:'https://(הכתובת תיקבע בפרסום)',
+  shareAll:(s,gift)=>`מחלקים את כל הש״ס ב${s}, ומסיימים אותו יחד בשנה אחת. ${gift?'מתנה מיוחדת לכל משתתף בחלוקה: המסכת שיבחר, במהדורת קורן שטיינזלץ (לקחתם שתיים? יש כפל מבצעים!). ':''}אפשר להקדיש כל מסכת לרפואה או להצלחה, ולהבדיל בין חיים לחיים, לעילוי נשמת, ובעזרת השם חוגגים סיום מפואר עם המשפחות והחברים. בוחרים מסכת כאן:`,
+  markError:e=>`הסימון לא נשמר: ${e}`, saved:'נשמר בטלפון. יישלח כשיהיה חיבור.',
+  hadran:m=>`הדרן עלך מסכת ${m}`, hadranText:'סיימת מסכת שלמה. זה סיום שלך, ושל כל השותפים.', see:'לראות את הספר בארון',
+  shareDone:(s,m)=>`בשעה טובה, סיימתי את מסכת ${m} בחלוקת הש״ס של ${s}!`,
+  milestone:(q,m)=>`${q===3?'שלושה רבעים מ':q===2?'חצי מ':'רבע מ'}מסכת ${m} מאחוריך. יישר כוח!`,
+  personal:'כדי להמשיך מטלפון או ממחשב אחר, מזינים שם את הקוד הזה. לא מעבירים אותו לאחרים.',
+  opened:'החלוקה נפתחה!', gabbai:'זה קוד הגבאי שלך. איתו אפשר לשחרר מסכת של מי שהתחרט. שמרו אותו אצלכם בלבד.',
+  badCode:'הקוד לא תקין', network:'אין חיבור לאינטרנט', failed:'משהו השתבש. נסו שוב',
+  needGroup:'צריך שם לחלוקה, למשל שם העיר', unknownUser:'לא מצאתי אותך. צריך להירשם או להזין קוד אישי',
+  missing:'המסכת כבר לא רשומה', needName:'צריך לכתוב שם', capacity:'החלוקה מלאה', invalid:'בחירה לא תקינה',
+  conflict:'מישהו הקדים אותך ולקח את המסכת הזאת', ownRelease:'אפשר לשחרר רק מסכת שלך', ownDed:'אפשר להקדיש רק מסכת שלך',
+  limit:'אפשר עד 6 הקדשות למסכת', ownMark:'אפשר לסמן רק במסכת שלך', invalidMark:'סימון לא תקין', unknown:'פעולה לא מוכרת'
+},
+en:{
+  label:'English', bh:'B"H', title:"The Shas of Anash Ra'anana", community:"Anash Ra'anana", custom:'A practice established by the Alter Rebbe',
+  demo:'Demo with sample names. Your progress is saved only on this device.',
+  sample:['Mendy','Levi','Shmuel','Yossi','Avraham','Sample name ben Sarah','Sample family','Sample name bat Rivka'],
+  shortQuote:'“As if each one of them had begun and completed the entire Shas.”',
+  shortSource:'(Igrot Kodesh, vol. 10, p. 321, free translation)',
+  longQuote:'“May it be His will that by following this practice of the one whose yahrzeit we mark, the root of his soul will shine with light and great abundance. May his merit shield our souls and all Israel…”',
+  longSource:'The Rebbe, in a letter for 24 Tevet 5711 (Igrot Kodesh, vol. 4, pp. 126–127, free translation)',
+  participantsSource:'The Rebbe, on those taking part in the chaluka (Igrot Kodesh, vol. 10, p. 321, free translation)',
+  blessing:'“May God bless all who take part in the chaluka of Shas and their families with all they need in children, life and ample sustenance.”',
+  blessingSource:'The Rebbe Rayatz, 18 Tevet 5709 (Igrot Kodesh, vol. 10, pp. 61–62, free translation)',
+  days:n=>n===1?'day to the siyum':'days to the siyum', today:'Today', siyum:'Siyum of Shas',
+  date:(year,day,today)=>today?`Today is 24 Tevet ${year}, ${day}. It’s chaluka day!`:`Chaluka on 24 Tevet ${year}, ${day}`,
+  gift:'A gift for everyone.', edition:'Your tractate in the Koren Steinsaltz edition.', double:'(Take two, get both!)',
+  nextRound:'Start another Shas', length:'Tractate length', short:'Short', medium:'Medium', long:'Long',
+  loading:'Opening the bookcase…', retry:'Try again', badLink:'This link is incomplete. Ask the group to send it again.', unavailable:'No connection right now',
+  startTitle:'One tractate each. All of Shas together.', startText:'Learn one tractate and share in the entire Shas.',
+  where:'Where are you starting a chaluka?', city:'City or community name', create:'Start a new chaluka', existing:'Already have a chaluka? Enter its code', enter:'Sign in',
+  free:'Available', taken:'Taken', done:'Completed', invite:'Invite friends on WhatsApp', copyLink:'Copy link',
+  party:'One grand siyum at the end',
+  partyQuote:'“It is the custom of the Jewish people to celebrate the completion of Shas with even greater joy than the completion of a tractate.”',
+  partySource:'The Rebbe, in a note to a letter for 24 Tevet 5711 (Igrot Kodesh, vol. 4, pp. 126–127, free translation)',
+  partyText:'God willing, when we finish Shas we’ll celebrate together with our families and friends. If you took a tractate, this is your siyum.',
+  board:'Dedications', news:'What’s new',
+  annualQuote:'“To complete the entire Shas every year, in every city.”',
+  annualSource:'The Alter Rebbe, Iggeret HaKodesh, at the end of Tanya (free translation)',
+  localQuote:'“And to make an effort to organize a chaluka of Shas in one’s own place and community.”',
+  localSource:'The Rebbe’s request in a letter ahead of 24 Tevet 5711 (Igrot Kodesh, vol. 4, pp. 126–127, free translation)',
+  shareTitle:'One tractate, a share in all of Shas',
+  shareText:'The Rebbe writes that for those taking part in the chaluka, it is “as if each one of them had begun and completed the entire Shas” (Igrot Kodesh, vol. 10, p. 321, free translation).',
+  noTime:'I don’t have time', time:(h,m)=>h?`There are short tractates too. Horayot has 13 dapim, ${h}. Megillah has 31 dapim, ${m}.`:'There are short tractates too. Horayot, for example, has 13 dapim.',
+  yearTitle:'One year instead of many', yearText:'On your own, it takes years to finish Shas. Together we finish it every year.',
+  torah:'Accepting the yoke of Torah', torahText:'“Whoever accepts the yoke of Torah is freed from the yoke of government and the burden of earning a living” (Avot 3:5, free translation).',
+  learn:'Learn and dedicate', learnText:'You can dedicate any tractate for someone’s recovery or success, or in someone’s memory. God willing, at the siyum of Shas we’ll mention all the names added during the year.',
+  missed:'Missed 19 Kislev?', missedText:'The chaluka usually takes place on 19 Kislev. In Lubavitch, from 5663 to 5713, it took place on 24 Tevet, the yahrzeit of the Alter Rebbe. If you missed it, join as soon as you can.',
+  pick:'Choose a tractate', menu:'Menu', shelf:'Bookcase', mine:'Mine', all:'Together', why:'Why', details:'Details',
+  pace:(k,n)=>k>=2?`one daf every ${k} days`:k===1?'one daf a day':`${n} dapim a day`, overdue:'Catch up as soon as you can',
+  tractates:(n,list)=>list, dapim:n=>n===1?'1 daf':`${n} dapim`, mineSpine:'Mine', finished:'Done!', round:n=>`Shas ${n}`,
+  full:'All of Shas is taken! Time to learn', last:'One tractate left. Who will take it?', tap:'Tap a book to take a tractate',
+  goal:(n,next)=>!n?'The first book is waiting. Who will start?':!next?'All of Shas is taken. Well done!':`${n===1?'One tractate taken':n+' taken'}. ${next-n} more ${next===37?'to cover all of Shas!':next===19?'to pass halfway!':'to reach '+next+'.'}`,
+  dedAll:'God willing, we’ll mention everyone at the siyum of Shas.', dedNone:'No dedications yet. You can dedicate any tractate for someone’s recovery or success, or in someone’s memory.',
+  of:(n,total)=>`${n} of ${total}`,
+  progress:(n,f,d,total)=>`${n===1?'One tractate taken':'Tractates taken'}. ${f?f+' completed. ':''}${d===1?'One daf learned out of '+total+'.':d?d+' of '+total+' dapim learned.':'The first daf is waiting. Who will start?'}`,
+  log:(m,done)=>done?`Siyum of ${m}`:`Tractate ${m}`,
+  home:'Add to Home Screen', homeText:'Your tractate will always be one tap away.',
+  ios:'Tap Share in your browser (a square with an arrow pointing up), then “Add to Home Screen”.',
+  android:'Open your browser menu (three dots), then tap “Add to Home Screen”.', ok:'Got it',
+  noChoice:'You haven’t chosen a tractate yet', noChoiceText:'Choose a book from the bookcase, then mark each daf you learn here.',
+  toShelf:'Go to the bookcase', haveCode:'I have a personal code', myList:n=>`Tractates for ${n}`,
+  ahead:'You’re ahead of schedule. Well done!', behind:'A little behind? Learn one daf today to get back on track.',
+  oneLeft:'Just one daf to go!', remaining:(n,p)=>`${n} dapim left. ${p?'Learn '+p+' to finish by 19 Kislev.':'There’s still time to finish.'}`,
+  completed:m=>`Hadran alach, ${m}! Well done.`, learned:n=>`I learned daf ${n}`, openDaf:n=>`Open daf ${n}`, daf:n=>`Daf ${n}`,
+  close:'Close', pages:'All pages', editDed:'Edit dedication', dedicate:'Dedicate your learning', calendar:'Calendar reminder', release:'Release tractate',
+  addMate:m=>`${m} is in the same volume. Add it?`, empty:'You have no tractates yet. The bookcase is waiting.',
+  offline:'Your marks are saved on this device and will sync when you’re online.', another:'Take another tractate', myCode:'My personal code',
+  kinds:['In memory of','For the recovery of','For the success of'], separate:'And separately, in remembrance',
+  dedication:m=>`Dedicate ${m}`, dedText:'Dedicate your learning to someone dear to you. God willing, we’ll mention every name at the siyum of Shas.',
+  name:'Name', example:'For example, Yosef ben Sarah', add:'Add', publicNames:'Anyone with the link can see these names.', finish:'Done',
+  remove:'Remove', removeName:n=>`Remove ${n}`, added:'Added. May it be a great merit.',
+  tractate:m=>`Tractate ${m}`, by:p=>`To finish by 19 Kislev, learn <b>${p}</b>`,
+  ownGift:(m,list)=>`${m} is in the same volume as ${list}, so you’ll already have it at home!`,
+  bookGift:(m,two)=>`Take ${m} and receive the Koren Steinsaltz edition as a gift${two?' in two volumes':''}.`,
+  sameVolume:(n,list)=>`The same volume also includes ${list}!`,
+  optional:'Add another? It’s optional', atHome:n=>n===1?'You’ll already have it at home in the same volume.':'You’ll already have them at home in the same volume.',
+  also:m=>`Also take ${m}`, enough:'One tractate is wonderful too.', take:list=>`Take ${list}`, back:'Back to the bookcase',
+  yours:'This tractate is yours', takenBy:'Taken by', bookDone:'Tractate completed. How fortunate are the people of Israel!',
+  bookProgress:(k,d)=>`${k} of ${d} dapim learned`, mark:'Mark pages', releaseOthers:'Release for someone else',
+  sum:(d,p)=>`${d} dapim in total${p?', '+p:''}.`, wait:'One moment…',
+  confirm:m=>`Release ${m}?`, confirmText:'It will go back on the shelf for someone else to take. Your marks and dedications will be deleted.',
+  keep:'Keep it', yesRelease:'Yes, release it', returned:m=>`${m} is back on the shelf`,
+  justTaken:m=>`Someone just took ${m}`, beaten:'Someone got there first. There are more wonderful books on the shelf.', chooseAnother:'Choose another tractate',
+  praise:n=>n===1?'You now have a share in all of Shas.':n===2?'Two tractates! The Rebbe also took two in the chaluka of 5712, Sukkah and Sanhedrin.':n<5?`${n} tractates! You’re helping the community move forward.`:`${n} tractates! You’re a pillar of the Shas of Anash Ra’anana.`,
+  allTaken:'We’ve divided up all of Shas!', claimed:(n,list)=>`${list} ${n===1?'is':'are'} yours!`,
+  lost:(list,taken)=>taken?`Someone else already took ${list}.`:`We couldn’t add ${list}. Try again from the bookcase.`,
+  takenCount:k=>k===1?'The first in the chaluka!':`${k} of 37 tractates taken.`,
+  finishPace:p=>`Learn <b>${p}</b> to finish by 19 Kislev. `, celebrate:'Then, God willing, we’ll all celebrate together at a grand siyum.',
+  yourGift:(list,same,two)=>`Your gift is the Koren Steinsaltz edition of ${list}${same?' in one volume':two?' in two volumes':''}!`,
+  dedicateNow:'Dedicate your learning', tell:'Tell friends', inviteOne:'Invite a friend to take a tractate', begin:'Start learning',
+  shareFull:(s,list)=>`We’ve divided up all of Shas at ${s}! I took ${list}.`,
+  shareClaim:(s,list,gift)=>`I took ${list} in the chaluka of Shas at ${s}. Which tractate will you take?${gift?' Everyone gets their chosen tractate as a gift.':''}`,
+  welcome:'Nice to meet you', publicName:'Anyone with the chaluka link can see your name.', fullName:'First and last name', registered:'I’m already registered and have a personal code',
+  withCode:'Sign in with a code', codeText:'You’ll find your personal code under “Mine” on the device where you signed up. The gabbai can enter the gabbai code here.',
+  code:'Code', asGabbai:'You’re signed in as gabbai. You can release any tractate.', welcomeBack:'Welcome back!',
+  copy:'Copy', copied:'Copied', copyError:'Couldn’t copy. Select the text and copy it manually.', demoLink:'https://(address to be set at launch)',
+  shareAll:(s,gift)=>`We’re dividing up Shas at ${s} to finish it together in one year. ${gift?'Everyone gets their chosen tractate as a gift in the Koren Steinsaltz edition (take two and get both!). ':''}You can dedicate a tractate for someone’s recovery or success, or in someone’s memory. God willing, we’ll celebrate a grand siyum with our families and friends. Choose your tractate here.`,
+  markError:e=>`Your mark wasn’t saved. ${e}`, saved:'Saved on this device. We’ll sync when you’re online.',
+  hadran:m=>`Hadran alach, ${m}`, hadranText:'You finished a whole tractate. This siyum belongs to you and everyone who took part.', see:'See the book on the shelf',
+  shareDone:(s,m)=>`I’m happy to share that I finished ${m} in the chaluka of Shas at ${s}!`,
+  milestone:(q,m)=>`You’re ${q===3?'three quarters':q===2?'halfway':'a quarter'}${q===2?'':' of the way'} through ${m}. Well done!`,
+  personal:'To continue on another phone or computer, enter this code there. Keep it private.',
+  opened:'The chaluka is open!', gabbai:'This is your gabbai code. Use it to release a tractate if someone changes their mind. Keep it private.',
+  badCode:'Invalid code', network:'No internet connection', failed:'Something went wrong. Please try again.',
+  needGroup:'Give the chaluka a name, such as your city.', unknownUser:'We couldn’t find you. Sign up or enter your personal code.',
+  missing:'This tractate is no longer taken.', needName:'Please enter a name.', capacity:'This chaluka is full.', invalid:'Invalid choice.',
+  conflict:'Someone else just took this tractate.', ownRelease:'You can only release your own tractate.', ownDed:'You can only dedicate your own tractate.',
+  limit:'Up to 6 dedications per tractate.', ownMark:'You can only mark your own tractate.', invalidMark:'Invalid page mark.', unknown:'Unknown action.'
+},
+fr:{
+  label:'Français', bh:'B"H', title:'Le Shas d\'Anash Raanana', community:'Anash Raanana', custom:'Une pratique instituée par l’Alter Rebbe',
+  demo:'Démo avec des noms fictifs. Votre progression reste sur cet appareil.',
+  sample:['Mendy','Lévi','Shmuel','Yossi','Avraham','Exemple ben Sarah','Famille exemple','Exemple bat Rivka'],
+  shortQuote:'« Comme si chacun d’eux avait commencé et achevé le Shas tout entier. »',
+  shortSource:'(Igrot Kodesh, vol. 10, p. 321, traduction libre)',
+  longQuote:'« Qu’il plaise à D.ieu que, grâce au respect de cette pratique instituée par celui dont nous commémorons le décès, la racine de son âme rayonne de lumière et d’une grande abondance. Que son mérite protège nos âmes et tout Israël… »',
+  longSource:'Le Rebbe, dans une lettre pour le 24 Tevet 5711 (Igrot Kodesh, vol. 4, p. 126–127, traduction libre)',
+  participantsSource:'Le Rebbe, à propos des participants à la chaluka (Igrot Kodesh, vol. 10, p. 321, traduction libre)',
+  blessing:'« Que D.ieu bénisse tous les participants à la chaluka du Shas et leurs familles et leur accorde tout ce dont ils ont besoin, des enfants, la vie et une subsistance abondante. »',
+  blessingSource:'Le Rebbe Rayatz, le 18 Tevet 5709 (Igrot Kodesh, vol. 10, p. 61–62, traduction libre)',
+  days:n=>n===1?'jour avant le siyum':'jours avant le siyum', today:'Siyum', siyum:'aujourd’hui',
+  date:(year,day,today)=>today?`Aujourd’hui, 24 Tevet ${year}, ${day}, c’est la chaluka !`:`Chaluka le 24 Tevet ${year}, ${day}`,
+  gift:'Cadeau pour tous.', edition:'Le traité choisi, édition Koren Steinsaltz.', double:'(Deux choisis, deux offerts !)',
+  nextRound:'Ouvrir un autre Shas', length:'Longueur du traité', short:'Court', medium:'Moyen', long:'Long',
+  loading:'Ouverture de la bibliothèque…', retry:'Réessayer', badLink:'Le lien est incomplet. Demandez au groupe de vous le renvoyer.', unavailable:'Pas de connexion pour le moment',
+  startTitle:'Un traité par personne. Tout le Shas ensemble.', startText:'Étudiez un traité et prenez part à l’étude de tout le Shas.',
+  where:'Où lancez-vous la chaluka ?', city:'Nom de la ville ou de la communauté', create:'Lancer une nouvelle chaluka', existing:'La chaluka existe déjà ? Entrez son code', enter:'Se connecter',
+  free:'Disponible', taken:'Pris', done:'Terminé', invite:'Inviter des amis sur WhatsApp', copyLink:'Copier le lien',
+  party:'Un grand siyum pour tous',
+  partyQuote:'« Le peuple juif a coutume de fêter la fin de l’étude du Shas avec encore plus de joie que celle d’un traité. »',
+  partySource:'Le Rebbe, en note dans une lettre pour le 24 Tevet 5711 (Igrot Kodesh, vol. 4, p. 126–127, traduction libre)',
+  partyText:'Si D.ieu le veut, quand nous aurons terminé le Shas, nous ferons une grande fête avec nos familles et nos amis. Si vous avez pris un traité, ce siyum est le vôtre.',
+  board:'Dédicaces', news:'Quoi de neuf ?',
+  annualQuote:'« Achever l’étude de tout le Shas chaque année, dans chaque ville. »',
+  annualSource:'L’Alter Rebbe, Iggeret HaKodesh, à la fin du Tanya (traduction libre)',
+  localQuote:'« Et s’efforcer d’organiser la chaluka du Shas dans sa ville et sa communauté. »',
+  localSource:'Demande du Rebbe dans une lettre à l’approche du 24 Tevet 5711 (Igrot Kodesh, vol. 4, p. 126–127, traduction libre)',
+  shareTitle:'Un traité à vous, une part dans tout le Shas',
+  shareText:'Le Rebbe écrit que pour les participants à la chaluka, c’est « comme si chacun d’eux avait commencé et achevé le Shas tout entier » (Igrot Kodesh, vol. 10, p. 321, traduction libre).',
+  noTime:'Je n’ai pas le temps', time:(h,m)=>h?`Il y a aussi des traités courts. Horayot compte 13 dapim, soit ${h}. Megillah en compte 31, soit ${m}.`:'Il y a aussi des traités courts. Horayot, par exemple, ne compte que 13 dapim.',
+  yearTitle:'Un an au lieu de plusieurs', yearText:'Seul, on met des années à terminer le Shas. Ensemble, on le termine chaque année.',
+  torah:'Accepter le joug de la Torah', torahText:'« Celui qui accepte le joug de la Torah se voit libéré du joug du pouvoir et de la charge de gagner sa vie » (Avot 3, 5, traduction libre).',
+  learn:'Étudier et dédier son étude', learnText:'Vous pouvez dédier chaque traité à la guérison ou à la réussite d’un proche, ou à la mémoire d’un défunt. Si D.ieu le veut, nous citerons au siyum du Shas tous les noms ajoutés au cours de l’étude.',
+  missed:'Vous avez manqué le 19 Kislev ?', missedText:'La chaluka a généralement lieu le 19 Kislev. À Loubavitch, de 5663 à 5713, elle avait lieu le 24 Tevet, jour anniversaire du décès de l’Alter Rebbe. Si vous avez manqué cette date, rejoignez-nous dès que possible.',
+  pick:'Choisir un traité', menu:'Menu', shelf:'Livres', mine:'Mes traités', all:'Ensemble', why:'Pourquoi', details:'Détails',
+  pace:(k,n)=>k>=2?`un daf tous les ${k} jours`:k===1?'un daf par jour':`${n} dapim par jour`, overdue:'Rattrapez votre retard dès que possible',
+  tractates:(n,list)=>list, dapim:n=>n===1?'1 daf':`${n} dapim`, mineSpine:'À moi', finished:'Fini !', round:n=>`Shas ${n}`,
+  full:'Tout le Shas est réparti ! Place à l’étude', last:'Encore un traité. Qui le prend ?', tap:'Touchez un livre pour choisir un traité',
+  goal:(n,next)=>!n?'Le premier livre vous attend. Qui commence ?':!next?'Tout le Shas est réparti. Bravo !':`${n===1?'Un traité déjà pris':n+' traités déjà pris'}. Encore ${next-n} ${next===37?'et tout le Shas sera réparti !':next===19?'pour dépasser la moitié !':'pour atteindre '+next+'.'}`,
+  dedAll:'Si D.ieu le veut, nous citerons tous les noms au siyum du Shas.', dedNone:'Aucune dédicace pour le moment. Vous pouvez dédier chaque traité à la guérison ou à la réussite d’un proche, ou à la mémoire d’un défunt.',
+  of:(n,total)=>`${n} sur ${total}`,
+  progress:(n,f,d,total)=>`${n===1?'Un traité pris':'Traités pris'}. ${f?f+(f===1?' terminé. ':' terminés. '):''}${d?d+(d===1?' daf étudié sur ':' dapim étudiés sur ')+total+'.':'Le premier daf vous attend. Qui commence ?'}`,
+  log:(m,done)=>done?`Siyum du traité ${m}`:`Traité ${m}`,
+  home:'Ajouter à l’écran d’accueil', homeText:'Votre traité sera toujours à portée de main.',
+  ios:'Touchez le bouton de partage du navigateur (un carré avec une flèche vers le haut), puis « Sur l’écran d’accueil ».',
+  android:'Ouvrez le menu du navigateur (trois points), puis choisissez « Ajouter à l’écran d’accueil ».', ok:'Compris',
+  noChoice:'Vous n’avez pas encore choisi de traité', noChoiceText:'Choisissez un livre dans la bibliothèque, puis cochez ici chaque daf étudié.',
+  toShelf:'Voir les livres', haveCode:'J’ai un code personnel', myList:n=>`Mes traités · ${n}`,
+  ahead:'Vous êtes en avance. Bravo !', behind:'Un peu de retard ? Étudiez un daf aujourd’hui pour reprendre le rythme.',
+  oneLeft:'Plus qu’un daf !', remaining:(n,p)=>`Il reste ${n} dapim. ${p?'Étudiez '+p+' pour terminer d’ici le 19 Kislev.':'Il est encore temps de terminer.'}`,
+  completed:m=>`Hadran alach, ${m} ! Bravo.`, learned:n=>`J’ai étudié le daf ${n}`, openDaf:n=>`Ouvrir le daf ${n}`, daf:n=>`Daf ${n}`,
+  close:'Fermer', pages:'Tous les dapim', editDed:'Modifier la dédicace', dedicate:'Dédier mon étude', calendar:'Rappel dans l’agenda', release:'Libérer le traité',
+  addMate:m=>`${m} se trouve dans le même volume. L’ajouter ?`, empty:'Vous n’avez pas encore de traité. Les livres vous attendent.',
+  offline:'Vos coches sont enregistrées sur cet appareil. Elles seront envoyées dès le retour de la connexion.', another:'Prendre un autre traité', myCode:'Mon code personnel',
+  kinds:['À la mémoire de','Pour la guérison de','Pour la réussite de'], separate:'À part, en souvenir des défunts',
+  dedication:m=>`Dédier l’étude du traité ${m}`, dedText:'Dédiez votre étude à un être cher. Si D.ieu le veut, nous citerons tous les noms au siyum du Shas.',
+  name:'Nom', example:'Par exemple, Yossef ben Sarah', add:'Ajouter', publicNames:'Toute personne ayant le lien peut voir ces noms.', finish:'Terminer',
+  remove:'Retirer', removeName:n=>`Retirer ${n}`, added:'Dédicace ajoutée. Qu’elle soit source de grand mérite.',
+  tractate:m=>`Traité ${m}`, by:p=>`Pour terminer d’ici le 19 Kislev, étudiez <b>${p}</b>`,
+  ownGift:(m,list)=>`${m} se trouve dans le même volume que ${list}. Vous l’aurez donc déjà chez vous !`,
+  bookGift:(m,two)=>`Choisissez ${m} et recevez en cadeau l’édition Koren Steinsaltz${two?' en deux volumes':''}.`,
+  sameVolume:(n,list)=>`Ce volume contient aussi ${list} !`,
+  optional:'En ajouter ? C’est au choix', atHome:n=>n===1?'Vous l’aurez déjà chez vous, dans le même volume.':'Vous les aurez déjà chez vous, dans le même volume.',
+  also:m=>`Prendre aussi ${m}`, enough:'Un seul traité, c’est déjà très bien.', take:list=>`Prendre ${list}`, back:'Retour aux livres',
+  yours:'Ce traité est à vous', takenBy:'Pris par', bookDone:'Traité terminé. Quelle joie pour tout Israël !',
+  bookProgress:(k,d)=>`${k} ${k>1?'dapim étudiés':'daf étudié'} sur ${d}`, mark:'Cocher les dapim', releaseOthers:'Libérer le traité pour quelqu’un d’autre',
+  sum:(d,p)=>`${d} dapim au total${p?', soit '+p:''}.`, wait:'Un instant…',
+  confirm:m=>`Libérer le traité ${m} ?`, confirmText:'Il retournera dans la bibliothèque pour que quelqu’un d’autre puisse le prendre. Les coches et les dédicaces seront effacées.',
+  keep:'Le garder', yesRelease:'Oui, le libérer', returned:m=>`Le traité ${m} est de nouveau disponible`,
+  justTaken:m=>`Quelqu’un vient de prendre ${m}`, beaten:'Le traité vient d’être réservé. Il reste d’autres beaux livres dans la bibliothèque.', chooseAnother:'Choisir un autre traité',
+  praise:n=>n===1?'Vous avez désormais une part dans tout le Shas.':n===2?'Deux traités ! Le Rebbe en a aussi pris deux lors de la chaluka de 5712, Sukkah et Sanhedrin.':n<5?`${n} traités ! Grâce à vous, la communauté avance.`:`${n} traités ! Vous êtes un pilier du Shas d’Anash Raanana.`,
+  allTaken:'Nous avons réparti tout le Shas !', claimed:(n,list)=>`${list}, c’est à vous !`,
+  lost:(list,taken)=>taken?`Quelqu’un a déjà pris ${list}.`:`Impossible d’ajouter ${list}. Réessayez depuis la bibliothèque.`,
+  takenCount:k=>k===1?'Le premier traité de la chaluka !':`${k} traités pris sur 37.`,
+  finishPace:p=>`Étudiez <b>${p}</b> pour terminer d’ici le 19 Kislev. `, celebrate:'Ensuite, si D.ieu le veut, nous fêterons tous ensemble un grand siyum.',
+  yourGift:(list,same,two)=>`Vous recevez en cadeau ${list}${same?' en un seul volume':two?' en deux volumes':''}, dans l’édition Koren Steinsaltz !`,
+  dedicateNow:'Dédier mon étude', tell:'En parler à mes amis', inviteOne:'Inviter un ami à prendre un traité', begin:'Commencer l’étude',
+  shareFull:(s,list)=>`Avec ${s}, nous avons réparti tout le Shas ! J’ai pris ${list}.`,
+  shareClaim:(s,list,gift)=>`J’ai pris ${list} pour la chaluka du Shas avec ${s}. Et toi, quel traité vas-tu prendre ?${gift?' Chacun reçoit en cadeau le traité de son choix.':''}`,
+  welcome:'Bienvenue', publicName:'Toute personne ayant le lien de la chaluka peut voir votre nom.', fullName:'Prénom et nom', registered:'J’ai déjà un compte et un code personnel',
+  withCode:'Se connecter avec un code', codeText:'Votre code personnel se trouve dans « Mes traités » sur l’appareil utilisé lors de l’inscription. Le gabbai peut saisir ici son code de gabbai.',
+  code:'Code', asGabbai:'Vous avez accès en tant que gabbai. Vous pouvez libérer n’importe quel traité.', welcomeBack:'Bon retour parmi nous !',
+  copy:'Copier', copied:'Copié', copyError:'Copie impossible. Sélectionnez le texte et copiez-le manuellement.', demoLink:'https://(adresse à définir lors du lancement)',
+  shareAll:(s,gift)=>`Avec ${s}, nous nous répartissons le Shas pour le terminer ensemble en un an. ${gift?'Chacun reçoit en cadeau le traité de son choix dans l’édition Koren Steinsaltz (deux choisis, deux offerts !). ':''}Tu peux dédier un traité à la guérison ou à la réussite d’un proche, ou à la mémoire d’un défunt. Si D.ieu le veut, nous fêterons un grand siyum avec nos familles et nos amis. Choisis ton traité ici`,
+  markError:e=>`La coche n’a pas été enregistrée. ${e}`, saved:'Enregistré sur cet appareil. Envoi dès le retour de la connexion.',
+  hadran:m=>`Hadran alach, ${m}`, hadranText:'Vous avez terminé un traité entier. Ce siyum est le vôtre et celui de tous les participants.', see:'Voir le livre dans la bibliothèque',
+  shareDone:(s,m)=>`Quelle joie d’avoir terminé ${m} pour la chaluka du Shas avec ${s} !`,
+  milestone:(q,m)=>`Vous avez étudié ${q===3?'les trois quarts':q===2?'la moitié':'un quart'} du traité ${m}. Bravo !`,
+  personal:'Pour continuer sur un autre téléphone ou ordinateur, entrez ce code sur cet appareil. Gardez-le pour vous.',
+  opened:'La chaluka est ouverte !', gabbai:'Voici votre code de gabbai. Il permet de libérer un traité si quelqu’un change d’avis. Gardez-le pour vous.',
+  badCode:'Code invalide', network:'Pas de connexion Internet', failed:'Un problème est survenu. Veuillez réessayer.',
+  needGroup:'Donnez un nom à la chaluka, par exemple celui de votre ville.', unknownUser:'Nous ne vous avons pas retrouvé. Inscrivez-vous ou entrez votre code personnel.',
+  missing:'Ce traité n’est plus réservé.', needName:'Veuillez indiquer un nom.', capacity:'Cette chaluka est complète.', invalid:'Choix invalide.',
+  conflict:'Quelqu’un vient de prendre ce traité.', ownRelease:'Vous ne pouvez libérer que vos propres traités.', ownDed:'Vous ne pouvez dédier que vos propres traités.',
+  limit:'Six dédicaces maximum par traité.', ownMark:'Vous ne pouvez cocher des dapim que dans vos propres traités.', invalidMark:'Coche invalide.', unknown:'Action inconnue.'
+},
+es:{
+  label:'Español', bh:'B"H', title:'El Shas de Anash Raanana', community:'Anash Raanana', custom:'Una práctica instituida por el Alter Rebbe',
+  demo:'Versión de prueba con nombres de ejemplo. Tu avance se guarda solo en este dispositivo.',
+  sample:['Mendy','Levi','Shmuel','Yossi','Avraham','Nombre de ejemplo ben Sara','Familia de ejemplo','Nombre de ejemplo bat Rivka'],
+  shortQuote:'«Como si cada uno de ellos hubiera empezado y terminado todo el Shas».',
+  shortSource:'(Igrot Kodesh, vol. 10, p. 321, traducción libre)',
+  longQuote:'«Que sea Su voluntad que, al cumplir esta disposición de aquel cuyo aniversario de fallecimiento conmemoramos, la raíz de su alma irradie luz y gran abundancia. Que su mérito proteja nuestras almas y a todo Israel…»',
+  longSource:'El Rebbe, en una carta para el 24 Tevet 5711 (Igrot Kodesh, vol. 4, pp. 126–127, traducción libre)',
+  participantsSource:'El Rebbe, sobre quienes participan en la chaluka del Shas (Igrot Kodesh, vol. 10, p. 321, traducción libre)',
+  blessing:'«Que Dios bendiga a todos los que participan en la chaluka del Shas y a sus familias con todo lo que necesiten en cuanto a hijos, vida y sustento abundante».',
+  blessingSource:'El Rebbe Rayatz, 18 Tevet 5709 (Igrot Kodesh, vol. 10, pp. 61–62, traducción libre)',
+  days:n=>n===1?'día para el siyum':'días para el siyum', today:'Hoy', siyum:'Siyum del Shas',
+  date:(year,day,today)=>today?`Hoy es 24 Tevet ${year}, ${day}. ¡Es el día de la chaluka!`:`Chaluka el 24 Tevet ${year}, ${day}`,
+  gift:'Recibe de regalo', edition:'tu tratado en la edición Koren Steinsaltz.', double:'(¡Si eliges dos, recibes ambos!)',
+  nextRound:'Empezar otro Shas', length:'Tratado', short:'Corto', medium:'Mediano', long:'Largo',
+  loading:'Abriendo la biblioteca…', retry:'Volver a intentar', badLink:'El enlace está incompleto. Pídeselo de nuevo al grupo.', unavailable:'No hay conexión en este momento',
+  startTitle:'Un tratado para cada uno. Todo el Shas entre todos.', startText:'Estudia un tratado y participa en todo el Shas.',
+  where:'¿Dónde organizas la chaluka?', city:'Nombre de la ciudad o comunidad', create:'Crear una chaluka', existing:'¿Ya tienes una chaluka? Ingresa su código', enter:'Entrar',
+  free:'Disponible', taken:'Elegido', done:'Terminado', invite:'Invitar por WhatsApp', copyLink:'Copiar enlace',
+  party:'Al final, un gran siyum',
+  partyQuote:'«Es costumbre del pueblo de Israel celebrar la conclusión del Shas con aún más alegría que la de un tratado».',
+  partySource:'El Rebbe, en una nota a una carta para el 24 Tevet 5711 (Igrot Kodesh, vol. 4, pp. 126–127, traducción libre)',
+  partyText:'Si Dios quiere, cuando terminemos el Shas lo celebraremos juntos en un gran evento con nuestras familias y amigos. Si elegiste un tratado, este es tu siyum.',
+  board:'Dedicatorias', news:'Novedades',
+  annualQuote:'«Terminar todo el Shas cada año, en cada ciudad».',
+  annualSource:'El Alter Rebbe, Igueret HaKodesh, al final del Tania (traducción libre)',
+  localQuote:'«Y esforzarse por organizar la chaluka del Shas en su localidad y su comunidad».',
+  localSource:'Pedido del Rebbe en una carta previa al 24 Tevet 5711 (Igrot Kodesh, vol. 4, pp. 126–127, traducción libre)',
+  shareTitle:'Un tratado tuyo, todo el Shas tuyo',
+  shareText:'El Rebbe escribe que, para quienes participan en la chaluka, es «como si cada uno de ellos hubiera empezado y terminado todo el Shas» (Igrot Kodesh, vol. 10, p. 321, traducción libre).',
+  noTime:'No tengo tiempo', time:(h,m)=>h?`También hay tratados cortos. Horayot tiene 13 dapim, ${h}. Megillah tiene 31 dapim, ${m}.`:'También hay tratados cortos. Horayot, por ejemplo, tiene 13 dapim.',
+  yearTitle:'Un año en vez de muchos', yearText:'Estudiar todo el Shas por tu cuenta lleva años. Juntos lo terminamos cada año.',
+  torah:'Aceptar el yugo de la Torá', torahText:'«A quien acepta el yugo de la Torá se le quitan el yugo del gobierno y la carga de ganarse la vida» (Avot 3:5, traducción libre).',
+  learn:'Estudiar y dedicar', learnText:'Puedes dedicar cualquier tratado por la recuperación o el éxito de alguien, o en su memoria. Si Dios quiere, en el siyum del Shas mencionaremos todos los nombres que se hayan agregado durante el estudio.',
+  missed:'¿No llegaste el 19 Kislev?', missedText:'La chaluka suele hacerse el 19 Kislev. En Lubavitch, de 5663 a 5713, se hacía el 24 Tevet, aniversario del fallecimiento del Alter Rebbe. Si no llegaste a tiempo, súmate en cuanto puedas.',
+  pick:'Elegir un tratado', menu:'Menú', shelf:'Biblioteca', mine:'Lo mío', all:'Juntos', why:'Por qué', details:'Detalles',
+  pace:(k,n)=>k>=2?`un daf cada ${k} días`:k===1?'un daf al día':`${n} dapim al día`, overdue:'Ponte al día en cuanto puedas',
+  tractates:(n,list)=>list, dapim:n=>n===1?'1 daf':`${n} dapim`, mineSpine:'Mío', finished:'¡Listo!', round:n=>`Shas ${n}`,
+  full:'¡Ya repartimos todo el Shas! Ahora toca estudiar', last:'Queda un tratado. ¿Quién lo elige?', tap:'Toca un libro para elegir tu tratado',
+  goal:(n,next)=>!n?'El primer libro te espera. ¿Quién empieza?':!next?'Ya repartimos todo el Shas. ¡Muy bien!':`${n===1?'Ya elegimos un tratado':'Ya elegimos '+n+' tratados'}. ${next===37?'¡Solo '+(next-n)+' más para repartir todo el Shas!':next===19?'¡Solo '+(next-n)+' más para pasar la mitad!':'Con '+(next-n)+' más llegamos a '+next+'.'}`,
+  dedAll:'Si Dios quiere, mencionaremos a todos en el siyum del Shas.', dedNone:'Aún no hay dedicatorias. Puedes dedicar cualquier tratado por la recuperación o el éxito de alguien, o en su memoria.',
+  of:(n,total)=>`${n} de ${total}`,
+  progress:(n,f,d,total)=>`${n===1?'Un tratado elegido':'Tratados elegidos'}. ${f?f+(f===1?' terminado. ':' terminados. '):''}${d===1?'Un daf estudiado de '+total+'.':d?d+' de '+total+' dapim estudiados.':'El primer daf te espera. ¿Quién empieza?'}`,
+  log:(m,done)=>done?`Siyum de ${m}`:`Tratado ${m}`,
+  home:'Agregar a la pantalla de inicio', homeText:'Así tendrás tu tratado siempre a mano.',
+  ios:'Toca Compartir en el navegador (un cuadrado con una flecha hacia arriba) y luego «Agregar a la pantalla de inicio».',
+  android:'Abre el menú del navegador (los tres puntos) y toca «Agregar a la pantalla de inicio».', ok:'Entendido',
+  noChoice:'Aún no elegiste un tratado', noChoiceText:'Elige un libro de la biblioteca y marca aquí cada daf que estudies.',
+  toShelf:'Ir a la biblioteca', haveCode:'Tengo un código personal', myList:n=>`Los tratados de ${n}`,
+  ahead:'Vas adelantado. ¡Muy bien!', behind:'¿Te atrasaste un poco? Estudia un daf hoy para retomar el ritmo.',
+  oneLeft:'¡Solo te queda un daf!', remaining:(n,p)=>`Te quedan ${n} dapim. ${p?'Estudia '+p+' para terminar a más tardar el 19 Kislev.':'Aún estás a tiempo de terminar.'}`,
+  completed:m=>`¡Hadran alach, ${m}! Muy bien.`, learned:n=>`Estudié el daf ${n}`, openDaf:n=>`Abrir el daf ${n}`, daf:n=>`Daf ${n}`,
+  close:'Cerrar', pages:'Todos los dapim', editDed:'Editar dedicatoria', dedicate:'Dedicar el estudio', calendar:'Recordatorio en el calendario', release:'Liberar el tratado',
+  addMate:m=>`${m} está en el mismo tomo. ¿Lo agregas?`, empty:'Aún no tienes un tratado. La biblioteca te espera.',
+  offline:'Tus marcas se guardaron en este dispositivo y se enviarán cuando tengas conexión.', another:'Elegir otro tratado', myCode:'Mi código personal',
+  kinds:['En memoria de','Por la recuperación de','Por el éxito de'], separate:'Y por separado, en memoria de quienes partieron',
+  dedication:m=>`Dedicar ${m}`, dedText:'Dedica tu estudio a un ser querido. Si Dios quiere, mencionaremos todos los nombres en el siyum del Shas.',
+  name:'Nombre', example:'Por ejemplo, Yosef ben Sara', add:'Agregar', publicNames:'Cualquiera que tenga el enlace puede ver los nombres.', finish:'Listo',
+  remove:'Quitar', removeName:n=>`Quitar a ${n}`, added:'Se agregó la dedicatoria. Que sea de gran mérito.',
+  tractate:m=>`Tratado ${m}`, by:p=>`Para terminar a más tardar el 19 Kislev, estudia <b>${p}</b>`,
+  ownGift:(m,list)=>`¡${m} está en el mismo tomo que ${list}, así que ya lo tendrás en casa!`,
+  bookGift:(m,two)=>`Elige ${m} y recibe de regalo la edición Koren Steinsaltz${two?' en dos tomos':''}.`,
+  sameVolume:(n,list)=>`¡El mismo tomo también incluye ${list}!`,
+  optional:'¿Agregas otro? Es opcional', atHome:n=>n===1?'Ya lo tendrás en casa, en el mismo tomo.':'Ya los tendrás en casa, en el mismo tomo.',
+  also:m=>`Elegir también ${m}`, enough:'Elegir uno solo también está muy bien.', take:list=>`Elegir ${list}`, back:'Volver a la biblioteca',
+  yours:'Este tratado es tuyo', takenBy:'Elegido por', bookDone:'Tratado terminado. ¡Qué afortunado es el pueblo de Israel!',
+  bookProgress:(k,d)=>`${k} de ${d} dapim estudiados`, mark:'Marcar dapim', releaseOthers:'Liberar para que lo elija otra persona',
+  sum:(d,p)=>`${d} dapim en total${p?', '+p:''}.`, wait:'Un momento…',
+  confirm:m=>`¿Liberar ${m}?`, confirmText:'Volverá a la biblioteca para que otra persona pueda elegirlo. Se borrarán las marcas y las dedicatorias.',
+  keep:'Conservarlo', yesRelease:'Sí, liberarlo', returned:m=>`${m} volvió a la biblioteca`,
+  justTaken:m=>`Alguien acaba de elegir ${m}`, beaten:'Alguien se te adelantó. Hay más libros maravillosos en la biblioteca.', chooseAnother:'Elegir otro tratado',
+  praise:n=>n===1?'Ahora participas en todo el Shas.':n===2?'¡Dos tratados! El Rebbe también eligió dos en la chaluka de 5712, Sukkah y Sanhedrin.':n<5?`¡${n} tratados! La comunidad avanza gracias a ti.`:`¡${n} tratados! Eres un pilar del Shas de Anash Raanana.`,
+  allTaken:'¡Ya repartimos todo el Shas!', claimed:(n,list)=>`¡${list} ${n===1?'es tuyo':'son tuyos'}!`,
+  lost:(list,taken)=>taken?`Otra persona ya eligió ${list}.`:`No pudimos agregar ${list}. Inténtalo de nuevo desde la biblioteca.`,
+  takenCount:k=>k===1?'¡El primero de la chaluka!':`${k} de 37 tratados elegidos.`,
+  finishPace:p=>`Estudia <b>${p}</b> para terminar a más tardar el 19 Kislev. `, celebrate:'Después, si Dios quiere, lo celebraremos juntos en un gran siyum.',
+  yourGift:(list,same,two)=>`¡Recibes de regalo la edición Koren Steinsaltz de ${list}${same?' en un solo tomo':two?' en dos tomos':''}!`,
+  dedicateNow:'Dedicar el estudio', tell:'Contárselo a mis amigos', inviteOne:'Invitar a un amigo a elegir un tratado', begin:'Empezar a estudiar',
+  shareFull:(s,list)=>`¡Ya repartimos todo el Shas en ${s}! Yo elegí ${list}.`,
+  shareClaim:(s,list,gift)=>`Elegí ${list} en la chaluka del Shas de ${s}. ¿Qué tratado eliges tú?${gift?' Cada uno recibe de regalo el tratado que elige.':''}`,
+  welcome:'Un gusto conocerte', publicName:'Quienes tengan el enlace de la chaluka podrán ver tu nombre.', fullName:'Nombre y apellido', registered:'Ya me registré y tengo un código personal',
+  withCode:'Entrar con un código', codeText:'Tu código personal está en «Lo mío», en el dispositivo donde te registraste. El gabbai puede ingresar aquí su código de gabbai.',
+  code:'Código', asGabbai:'Entraste como gabbai. Puedes liberar cualquier tratado.', welcomeBack:'¡Qué bueno verte de nuevo!',
+  copy:'Copiar', copied:'Copiado', copyError:'No se pudo copiar. Selecciona el texto y cópialo manualmente.', demoLink:'https://(dirección por definir al publicar)',
+  shareAll:(s,gift)=>`En ${s} nos repartimos el Shas para terminarlo juntos en un año. ${gift?'Cada uno recibe de regalo el tratado que elige, en la edición Koren Steinsaltz (¡si eliges dos, recibes ambos!). ':''}Puedes dedicar un tratado por la recuperación o el éxito de alguien, o en su memoria. Si Dios quiere, celebraremos un gran siyum con nuestras familias y amigos. Elige tu tratado aquí.`,
+  markError:e=>`No se guardó tu marca. ${e}`, saved:'Se guardó en este dispositivo. Se enviará cuando tengas conexión.',
+  hadran:m=>`Hadran alach, ${m}`, hadranText:'Terminaste un tratado entero. Este siyum es tuyo y de todos los que participaron.', see:'Ver el libro en la biblioteca',
+  shareDone:(s,m)=>`¡Qué alegría haber terminado ${m} en la chaluka del Shas de ${s}!`,
+  milestone:(q,m)=>`Ya estudiaste ${q===3?'tres cuartas partes':q===2?'la mitad':'una cuarta parte'} de ${m}. ¡Muy bien!`,
+  personal:'Para seguir en otro teléfono o computadora, ingresa allí este código. No lo compartas.',
+  opened:'¡Ya se abrió la chaluka!', gabbai:'Este es tu código de gabbai. Puedes usarlo para liberar un tratado si alguien cambia de opinión. No lo compartas.',
+  badCode:'Código no válido', network:'No hay conexión a internet', failed:'Algo salió mal. Inténtalo de nuevo.',
+  needGroup:'Dale un nombre a la chaluka, por ejemplo, el de tu ciudad.', unknownUser:'No te encontramos. Regístrate o ingresa tu código personal.',
+  missing:'Este tratado ya no está asignado.', needName:'Ingresa un nombre.', capacity:'La chaluka está llena.', invalid:'La selección no es válida.',
+  conflict:'Alguien acaba de elegir este tratado.', ownRelease:'Solo puedes liberar tus propios tratados.', ownDed:'Solo puedes dedicar tus propios tratados.',
+  limit:'Puedes agregar hasta 6 dedicatorias por tratado.', ownMark:'Solo puedes marcar tus propios tratados.', invalidMark:'La marca no es válida.', unknown:'Acción desconocida.'
+},
+
+};
+const books = ['Berakhot','Shabbat','Eruvin','Pesachim','Yoma','Sukkah','Beitzah','Rosh Hashanah','Taanit','Megillah','Moed Katan','Chagigah','Yevamot','Ketubot','Nedarim','Nazir','Sotah','Gittin','Kiddushin','Bava Kamma','Bava Metzia','Bava Batra','Sanhedrin','Makkot','Shevuot','Avodah Zarah','Horayot','Zevachim','Menachot','Chullin','Bekhorot','Arakhin','Temurah','Keritot','Meilah','Tamid','Niddah'];
+let lang = 'he', loadKey = 'loading', startError = '';
+function t(key, ...args) { const v = UI[lang][key]; return typeof v === 'function' ? v(...args) : v; }
+const errors = new Map(['needGroup','unknownUser','missing','needName','capacity','invalid','conflict','ownRelease','ownDed','limit','ownMark','invalidMark','unknown','network','failed','badCode'].map(k => [UI.he[k], k]));
+const message = s => errors.has(s) ? t(errors.get(s)) : s;
+const titleOf = i => lang === 'he' ? M[i].n : books[i];
+const daf = n => lang === 'he' ? gem(n) : n;
+const group = () => DEMO ? t('community') : S.name;
+function language(l) {
+  lang = l;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+  document.title = t('title');
+  for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
+  for (const b of $('flags').querySelectorAll('[data-lang]')) {
+    b.setAttribute('aria-pressed', b.dataset.lang === lang);
+    b.setAttribute('aria-label', UI[b.dataset.lang].label);
+  }
+  $('nav').setAttribute('aria-label', t('menu')); $('dlg').setAttribute('aria-label', t('details'));
+  $('new-name').placeholder = t('city');
+  $('new-name').defaultValue = t('community'); // preserves a value already typed by the gabbai
+  $('load-t').textContent = t(loadKey); $('start-err').textContent = message(startError);
+  if (!$('toast').hidden) $('toast').textContent = toastText();
+  for (const x of document.querySelectorAll('.fly')) x.remove();
+  draw();
+}
+function remember(l) { try { localStorage.setItem('shas-lang', l); } catch {} }
+function initialLanguage() {
+  const choice = new URLSearchParams(location.search).get('lang'), valid = l => Object.keys(UI).includes(l);
+  if (valid(choice)) { remember(choice); return choice; }
+  try { const saved = localStorage.getItem('shas-lang'); if (valid(saved)) return saved; } catch {}
+  return 'he';
+}
+$('flags').onclick = e => {
+  const l = e.target.closest('[data-lang]')?.dataset.lang;
+  if (!l || l === lang) return;
+  close(); remember(l); language(l);
+};
+
+// מיקום כל ספר בתמונת הארון, באחוזים: [שמאל, למעלה, רוחב, גובה] (art/scene.py מייצר)
+const POS = [[77.216,16.019,16.752,7.965],[59.116,15.814,17.545,8.17],[41.414,15.609,17.146,8.375],[23.581,15.917,17.278,8.067],[6.032,15.712,16.994,8.272],[76.587,26.444,17.381,7.965],[58.864,26.239,17.168,8.17],[41.216,26.034,17.093,8.375],[23.632,26.341,17.028,8.067],[6.032,26.136,17.045,8.272],[77.357,36.868,16.611,7.965],[60.224,36.663,16.577,8.17],[42.043,36.458,17.626,8.375],[23.944,36.765,17.543,8.067],[6.032,36.561,17.357,8.272],[76.966,47.292,17.002,7.965],[59.608,47.087,16.802,8.17],[41.808,46.882,17.245,8.375],[24.084,47.19,17.168,8.067],[6.032,46.985,17.497,8.272],[76.547,57.717,17.421,7.965],[58.154,57.512,17.837,8.17],[40.226,57.307,17.372,8.375],[23.317,57.614,16.354,8.067],[6.032,57.409,16.729,8.272],[72.344,68.141,21.625,7.965],[51.292,67.936,20.496,8.17],[28.609,67.731,22.127,8.375],[6.032,68.039,22.022,8.067],[71.48,78.258,22.488,8.272],[49.364,78.566,21.56,7.965],[27.698,78.361,21.111,8.17],[6.032,78.156,21.111,8.375],[72.428,88.887,21.54,8.067],[50.475,88.683,21.398,8.272],[28.886,88.99,21.033,7.965],[6.032,88.785,22.298,8.17]], RATIO = 0.36895;
+for (const k of ['free', 'taken', 'done']) document.documentElement.style.setProperty('--' + k, `url("${new URL((DEMO ? './' : '/') + 'case-' + k + '.webp', document.baseURI)}")`);
+const pen = document.createElement('canvas').getContext('2d');
+// גודל האות: הכי גדול שנכנס בתווית
+const size = (words, w) => { pen.font = '900 100px "Frank Ruhl Libre",David,serif'; return Math.min(words.length > 1 ? 5.4 : 7.6, w * 86 / Math.max(...words.map(x => pen.measureText(x).width))).toFixed(2); };
+
+/* ---------- תאריכים ---------- */
+const fmt = new Intl.DateTimeFormat('en-u-ca-hebrew', { day: 'numeric', month: 'long' });
+const heb = d => { const p = fmt.formatToParts(d); return p.find(x => x.type === 'month').value + p.find(x => x.type === 'day').value; };
+const now = new Date(), noon = n => new Date(now.getFullYear(), now.getMonth(), now.getDate() + n, 12);
+const until = key => { for (let i = 0; i < 400; i++) if (heb(noon(i)) === key) return i; return 365; };
+const toTevet = until('Tevet24');
+// הסיום הוא י״ט כסלו הראשון אחרי פתיחת החלוקה. אחריו המספר שלילי, ומי שנשאר לו משלים
+let left = until('Kislev19') || 365, endDay = noon(left);
+function season() { if (!S) return; const a = new Date(S.at); for (let i = 1; i < 400; i++) { const d = new Date(a.getFullYear(), a.getMonth(), a.getDate() + i, 12); if (heb(d) === 'Kislev19') { endDay = d; left = Math.round((d - noon(0)) / 864e5); return; } } }
+const inSeason = toTevet <= 36; // בין י״ט כסלו לכ״ד טבת
+
+const gem = n => { let s = ''; for (const [v, l] of [[100, 'ק'], [90, 'צ'], [80, 'פ'], [70, 'ע'], [60, 'ס'], [50, 'נ'], [40, 'מ'], [30, 'ל'], [20, 'כ']]) if (n >= v) { s += l; n -= v; } if (n === 15) return s + 'טו'; if (n === 16) return s + 'טז'; if (n >= 10) { s += 'י'; n -= 10; } return s + ' אבגדהוזחט'[n].trim(); };
+const hebYear = d => 'התש' + gem(parseInt(new Intl.DateTimeFormat('en-u-ca-hebrew', { year: 'numeric' }).format(d)) - 5700).replace(/(.)$/, '״$1'); // 5787 = התשפ״ז
+const pace = d => left < 1 ? t('overdue') : t('pace', Math.floor(left / d), Math.ceil(d / left));
+function chalukaDate(day) {
+  if (lang === 'he') return t('date', hebYear(day), `${new Intl.DateTimeFormat('he', { weekday:'long' }).format(day)}, ${day.getDate()}.${day.getMonth()+1}`, !toTevet);
+  const year = new Intl.DateTimeFormat('en-u-ca-hebrew', { year:'numeric' }).format(day);
+  return t('date', year, new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { weekday:'long', day:'numeric', month:'long' }).format(day), !toTevet);
+}
+
+/* ---------- נתונים ---------- */
+let g = '', S = null, me = null, key = '', tab = 'shelf', round = 0, openPages = '', fresh = -1, len = -1, state = 'load';
+const LEN = [[0, 35], [36, 90], [91, 999]];
+// סט קורן המבואר (korenpub.co.il, 28/12/2026): מסכתות שיושבות יחד בכרך אחד, ומסכתות שבאות בשני כרכים
+const VOL = [[5, 6], [7, 8], [9, 10, 11], [23, 24], [25, 26], [31, 32], [33, 34, 35]], TWO = [1, 12, 13, 19, 20, 21, 27, 28, 29];
+const mates = m => (VOL.find(v => v.includes(m)) || []).filter(x => x !== m);
+const mas = a => t('tractates', a.length, new Intl.ListFormat(lang, { type:'conjunction' }).format(a.map(titleOf)));
+
+const demoDb = () => {
+  let s = store.get('shas-demo5');
+  if (s) return s;
+  s = create(UI.he.community);
+  const sample = UI.he.sample;
+  const add = (n, list) => { const { t } = act(s, 'join', { n }); for (const [m, k] of list) { act(s, 'claim', { t, r: 1, m }); if (k) act(s, 'progress', { t, r: 1, m, p: '1'.repeat(k).padEnd(M[m].d, '0') }); } };
+  add(sample[0], [[5, 12], [23, 23]]);
+  add(sample[1], [[1, 9]]);
+  add(sample[2], [[19, 21], [9, 31]]);
+  add(sample[3], [[14, 4]]);
+  add(sample[4], [[35, 0], [29, 17]]);
+  const d = (u, m, ...x) => act(s, 'dedicate', { t: s.users[u].t, r: 1, m, d: x.map(([k, v]) => ({ k, v })) });
+  d(0, 5, [0, sample[5]], [2, sample[6]]); d(1, 1, [1, sample[7]]);
+  store.set('shas-demo5', s);
+  return s;
+};
+async function api(name, body) {
+  if (DEMO) {
+    const s = demoDb();
+    if (name === 'state') return view(s);
+    const out = act(s, name, body);
+    store.set('shas-demo5', s);
+    return { ...out, state: view(s) };
+  }
+  const path = name === 'new' ? '/api/new' : `/api/g/${g}` + (name === 'state' ? '' : '/' + name);
+  let r;
+  try { r = await fetch(path, name === 'state' ? {} : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); }
+  catch { throw new Error(UI.he.network); }
+  const d = await r.json().catch(() => ({ error: UI.he.failed }));
+  if (!r.ok) throw Object.assign(new Error(d.error), { status: r.status });
+  return d;
+}
+async function send(name, body) { const d = await api(name, body); if (d.state) adopt(d.state); draw(); return d; }
+// סימונים שעוד לא הגיעו לשרת נשמרים בטלפון, ומוצגים מעל מה שהשרת מחזיר
+let pend = {}, offline = false, busy = false, ver = 0;
+const keep = () => store.set('shas-pend-' + g, pend);
+function adopt(s) { S = s; season(); for (const id in pend) { const c = me && S.claims.find(c => c.r + '-' + c.m === id && c.u === me.u); if (c) c.p = [...c.p].map((x, i) => pend[id][i] ?? x).join(''); else delete pend[id]; } }
+const uname = u => {
+  const n = S.users.find(x => x.u === u)?.n || '';
+  return DEMO && u <= 5 && n === UI.he.sample[u-1] ? t('sample')[u-1] : n;
+};
+function dedications(c) {
+  const list = c.d || [];
+  if (!DEMO || c.u > 2) return list;
+  return list.map(x => { const i = UI.he.sample.indexOf(x.v); return i >= 5 ? { ...x, v:t('sample')[i] } : x; });
+}
+const mine = () => me ? S.claims.filter(c => c.u === me.u) : [];
+const at = (r, m) => S.claims.find(c => c.r === r && c.m === m);
+
+/* ---------- פידבק ---------- */
+let tt, toastText;
+function toast(text) {
+  toastText = text;
+  ($('dlg').open ? $('dlg') : document.body).append($('toast'));
+  $('toast').textContent = text(); $('toast').hidden = false;
+  clearTimeout(tt); tt = setTimeout(() => $('toast').hidden = true, 3800);
+}
+function letters() {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const host = $('dlg').open ? $('dlg') : document.body;
+  for (let i = 0; i < 26; i++) { const e = document.createElement('span'); e.className = 'fly'; e.setAttribute('aria-hidden', 'true'); e.textContent = lang === 'he' ? 'אבגדהוזחטיכלמנסעפצקרשת'[i % 22] : '✦'; e.style.left = Math.random() * 94 + 'vw'; e.style.animationDelay = Math.random() * 1.2 + 's'; e.onanimationend = () => e.remove(); host.append(e); }
+}
+/* ---------- ציור ---------- */
+function shelves() {
+  const r = round || 1;
+  $('shelves').innerHTML = M.map((m, i) => {
+    const c = S && at(r, i), done = c && isDone(c), cl = !c ? '' : done ? 'd' : 't', [x, y, w, h] = POS[i], words = m.n.split(' ');
+    const sub = !c ? t('dapim', m.d) : done ? t('finished') : c.u === me?.u ? t('mineSpine') : uname(c.u).split(' ')[0];
+    const label = titleOf(i) + ', ' + (!c ? t('free') + ', ' + sub : t(done ? 'done' : 'taken'));
+    pen.font = '700 100px Assistant,Arial,sans-serif';
+    const small = Math.min(3.5, w * 84 / pen.measureText(sub).width).toFixed(2);
+    return `<button class="book ${cl} ${len >= 0 && (c || m.d < LEN[len][0] || m.d > LEN[len][1]) ? 'dim' : ''} ${c && me && c.u === me.u ? 'me' : ''} ${i === fresh ? 'new' : ''}" data-m="${i}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;background-size:${1e4 / w}% ${1e4 / h}%;background-position:${x / (100 - w) * 100}% ${y / (100 - h) * 100}%" aria-label="${esc(label)}"><b lang="he" dir="rtl" style="font-size:${size(words, w)}cqi">${words.join('<br>')}</b><small dir="auto" style="font-size:${c && !done && c.u !== me?.u ? `max(10px,${small}cqi)` : small + 'cqi'}">${esc(sub)}</small></button>`;
+  }).join('');
+}
+function draw() {
+  const started = !!S;
+  $('v-start').hidden = started || state !== 'start'; $('v-load').hidden = started || state !== 'load'; $('nav').hidden = !started;
+  $('hero').classList.toggle('away', started && tab !== 'shelf');
+  $('pick').hidden = $('goal').hidden = !started; $('house').classList.toggle('crop', !started);
+  $('days').hidden = left < 0;
+  $('days').innerHTML = `<b>${left || t('today')}</b>${left ? t('days', left) : t('siyum')}`;
+  $('gift').hidden = !started || S.open > 1;
+  $('gift').innerHTML = GIFT(`<b>${t('gift')}</b> <span>${t('edition')}</span> <span>${t('double')}</span>`);
+  $('when').hidden = !inSeason || left < 300 || !started;
+  $('when').textContent = chalukaDate(noon(toTevet));
+  if (!started) { shelves(); return; }
+  // מי שיש לו מסכת רואה את הש״ס שלו. ש״ס שהתמלא נשאר מוצג עד שמישהו פותח את הבא
+  if (!round || round > S.open && !S.claims.some(c => c.r === round)) round = Math.max(0, ...mine().map(c => c.r)) || (S.open > 1 && !S.claims.some(c => c.r === S.open) ? S.open - 1 : S.open);
+  $('brand').textContent = S.name === UI.he.community ? t('community') : S.name;
+  $('gname').textContent = S.name.includes('רעננה') ? t('custom') : S.name;
+  for (const v of ['shelf', 'mine', 'all', 'why']) $('v-' + v).hidden = v !== tab;
+  for (const b of $('nav').children) b.dataset.v === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
+  shelves();
+  const max = Math.max(S.open, ...S.claims.map(c => c.r));
+  $('rounds').hidden = max < 2;
+  $('rounds').innerHTML = Array.from({ length: max }, (_, i) => `<button data-r="${i + 1}" class="${i + 1 === round ? 'on' : ''}">${t('round', i + 1)}</button>`).join('');
+  const cs = S.claims.filter(c => c.r === round), free = M.length - cs.length;
+  $('free').textContent = t(!free ? 'full' : free === 1 ? 'last' : 'tap');
+  $('b-next').hidden = !!free || S.open <= round; $('len').hidden = free < 4;
+  for (const b of $('len').querySelectorAll('button')) { b.classList.toggle('on', +b.dataset.l === len); b.setAttribute('aria-pressed', +b.dataset.l === len); }
+  $('why-t').textContent = t('time', left > 0 && pace(13), pace(31));
+  const n0 = cs.length, next = [5, 10, 19, 28, 37].find(x => x > n0);
+  $('goal-b').parentNode.hidden = !n0; $('goal-b').style.width = n0 / M.length * 100 + '%';
+  $('goal-t').textContent = t('goal', n0, next);
+  const all = S.claims.flatMap(dedications);
+  $('ded-t').textContent = t(all.length ? 'dedAll' : 'dedNone');
+  const part = i => { const v = [...new Set(all.filter(x => x.k === i).map(x => x.v))]; return v.length ? `<h4>${i ? '' : NER}${t('kinds')[i]}</h4><p>${v.map(esc).join(' · ')}</p>` : ''; };
+  const life = part(1) + part(2), ner = part(0);
+  $('deds').innerHTML = (life && `<div class="life">${life}</div>`) + (life && ner && sep()) + (ner && `<div class="ner">${ner}</div>`);
+  drawMine();
+  const learned = cs.reduce((a, c) => a + count(c.p), 0), fin = cs.filter(isDone).length;
+  $('pct').textContent = t('of', cs.length, M.length);
+  $('pct-t').textContent = t('progress', cs.length, fin, learned < 1000 ? learned : learned.toLocaleString(lang), TOTAL.toLocaleString(lang));
+  $('pct-b').style.width = cs.length / M.length * 100 + '%';
+  $('log-w').hidden = !S.log.length;
+  $('log').innerHTML = S.log.slice(0, 12).map(l => `<li><span>${t('log', titleOf(l.m), l.k === 'done')}: <bdi><b>${esc(uname(l.u))}</b></bdi></span></li>`).join('');
+}
+const installed = () => matchMedia('(display-mode:standalone)').matches || navigator.standalone === true;
+let ask = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; });
+function home() {
+  if (ask) { ask.prompt(); ask = null; return; }
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform);
+  sheet(`<h2>${t('home')}</h2><p>${t('homeText')}</p><p>${t(ios ? 'ios' : 'android')}</p><button class="go" data-x>${t('ok')}</button>`);
+}
+function dafLink(i, n) {
+  const name = books[i].replaceAll(' ', '_'), he = lang === 'he';
+  return `https://www.sefaria.org${he ? '.il' : ''}/${name}.${n}a?lang=${he ? 'he' : 'bi'}`;
+}
+function drawMine() {
+  const list = mine();
+  $('v-mine').innerHTML = !me ? `<h2>${t('noChoice')}</h2><p>${t('noChoiceText')}</p><button class="go" data-a="shelf">${t('toShelf')}</button><button class="txt" data-a="code">${t('haveCode')}</button>`
+    : `<h2>${esc(t('myList', uname(me.u)))}</h2>` + (list.length ? list.map(c => {
+      const m = M[c.m], k = count(c.p), id = c.r + '-' + c.m, rest = m.d - k, next = m.s + c.p.indexOf('0');
+      const due = c.at && endDay > c.at ? m.d * Math.min(1, (Date.now() - c.at) / (endDay - c.at)) : k;
+      const tempo = !rest || left < 1 ? '' : k > due + 1 ? ' ' + t('ahead') : k < due - 2 ? ' ' + t('behind') : '';
+      const status = rest === 1 ? t('oneLeft') : rest ? t('remaining', rest, left > 0 && pace(rest)) + tempo : t('completed', titleOf(c.m));
+      return `<div class="mine"><div class="row"><h3>${titleOf(c.m)}</h3><b>${k} / ${m.d}</b></div><div class="bar" style="margin:10px 0"><i style="width:${k / m.d * 100}%"></i></div>
+      <p>${status}</p>${c.d?.length ? `<p class="dedline">${dedLine(c)}</p>` : ''}
+      <div class="actions">${rest ? `<button class="go" data-a="next" data-id="${id}">${t('learned', daf(next))}</button><a class="txt" href="${dafLink(c.m, next)}" target="_blank" rel="noopener">${t('openDaf', daf(next))}</a>` : ''}
+      <button class="alt" data-a="pages" data-id="${id}" aria-expanded="${openPages === id}">${t(openPages === id ? 'close' : 'pages')}</button></div>
+      <button class="txt" data-a="ded" data-id="${id}">${t(c.d?.length ? 'editDed' : 'dedicate')}</button>${rest && !DEMO ? `<button class="txt" data-a="cal" data-id="${id}">${t('calendar')}</button>` : ''}<button class="txt" data-a="swap" data-id="${id}">${t('release')}</button>
+      ${c.r === 1 ? mates(c.m).filter(x => !at(1, x)).map(x => `<button class="alt" data-a="add" data-m="${x}" style="margin-top:8px">${t('addMate', titleOf(x))}</button>`).join('') : ''}
+      ${openPages === id ? `<div class="pages">${[...c.p].map((x, i) => `<button data-a="page" data-id="${id}" data-i="${i}" class="${x === '1' ? 'y' : ''}" aria-pressed="${x === '1'}" aria-label="${t('daf', daf(m.s + i))}">${daf(m.s + i)}</button>`).join('')}</div>` : ''}</div>`;
+    }).join('') : `<p>${t('empty')}</p>`) + (offline && Object.keys(pend).length ? `<p class="soft" role="status">${t('offline')}</p>` : '') + `<button class="alt" data-a="shelf">${t('another')}</button>${DEMO || installed() ? '' : `<button class="txt" data-a="home">${t('home')}</button>`}<button class="txt" data-a="mycode">${t('myCode')}</button>`;
+}
+
+/* ---------- הקדשות ---------- */
+// מפרידים בין חיים לחיים: קודם רפואה והצלחה, אחר כך שורת הבדלה, ואז לעילוי נשמת
+const GIFT = t => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v4H3zM5 13h14v8H5zM12 9v12M12 9C9 9 7 7.500 7 5.500S10 3 12 9c2-6 5-5.500 5-3.500S15 9 12 9z"/></svg><span>${t}</span>`;
+const quote = (q, cite) => `<blockquote class="rebbe"><q>${t(q)}</q><cite>${t(cite)}</cite></blockquote>`;
+const sep = () => `<div class="sep">${t('separate')}</div>`;
+const NER = '<svg viewBox="0 0 20 26" aria-hidden="true"><path d="M10 1c3 4 4 5.500 4 8a4 4 0 01-8 0c0-2.500 1-4 4-8z" fill="#f2c14b"/><path d="M6 15h8v10H6z" fill="#f3ead9"/></svg>';
+const split = c => { const d = dedications(c).map((x, i) => ({ ...x, i })); return [d.filter(x => x.k).sort((a, b) => a.k - b.k), d.filter(x => !x.k)]; };
+const dedLine = c => split(c).map(p => p.map(x => t('kinds')[x.k] + ' ' + esc(x.v)).join(' · ')).filter(Boolean).join(`<br>${t('separate')}<br>`);
+function dedicate(id) {
+  const c = () => S.claims.find(x => x.r + '-' + x.m === id), m = c().m;
+  let k = 1;
+  const chip = i => `<button data-k="${i}" class="${i === k ? 'on' : ''}" aria-pressed="${i === k}">${t('kinds')[i]}</button>`;
+  sheet(`<h2>${t('dedication', titleOf(m))}</h2><p>${t('dedText')}</p><ul class="ded" id="e-l"></ul>
+  <div class="kinds" id="e-k"><div class="chips">${chip(1)}${chip(2)}</div>${sep()}<div class="chips">${chip(0)}</div></div>
+  <form id="f-ded"><label>${t('name')}<input id="e-n" maxlength="50" autocomplete="off" placeholder="${esc(t('example'))}"></label><p class="err" role="alert"></p><button class="go">${t('add')}</button></form>
+  <p class="soft">${t('publicNames')}</p><button class="alt" id="e-x">${t('finish')}</button>`);
+  const list = () => { if ($('e-l')) $('e-l').innerHTML = split(c()).map(p => p.map(x => `<li><span>${t('kinds')[x.k]} <b>${esc(x.v)}</b></span><button data-i="${x.i}" aria-label="${esc(t('removeName', x.v))}">${t('remove')}</button></li>`).join('')).filter(Boolean).join(`<li class="sep">${t('separate')}</li>`); };
+  const save = d => send('dedicate', { t: me.t, r: c().r, m, d }).then(list);
+  list();
+  $('e-k').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; k = +b.dataset.k; for (const x of $('e-k').querySelectorAll('[data-k]')) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); } $('e-n').focus(); };
+  $('e-l').onclick = e => { const b = e.target.closest('[data-i]'); if (b) save(c().d.filter((x, i) => i !== +b.dataset.i)).catch(err); };
+  $('f-ded').onsubmit = async e => { e.preventDefault(); $('dlg-in').querySelector('.err').textContent = ''; try { await save([...(c().d || []), { k, v: $('e-n').value }]); $('e-n').value = ''; toast(() => t('added')); } catch (x) { err(x); } };
+  shut = () => { const v = $('e-n').value.trim(); if (v.length > 1) save([...(c().d || []), { k, v }]).then(() => toast(() => t('added')), e => toast(() => message(e.message))); };
+  $('e-x').onclick = () => { if ($('e-n').value.trim()) save([...(c().d || []), { k, v: $('e-n').value }]).then(() => { shut = null; close(); toast(() => t('added')); }, err); else close(); }; // שם שהוקלד ולא נוסף לא הולך לאיבוד
+}
+
+/* ---------- חלונות ---------- */
+let shut = null; // מה לשמור כשחלון נסגר
+function sheet(html) { shut = null; $('dlg-in').innerHTML = html; if (!$('dlg').open) { $('dlg').showModal(); hist('pushState', { tab, sheet: 1 }); } $('dlg').scrollTop = 0; }
+const close = () => $('dlg').open && $('dlg').close();
+// כפתור ״חזרה״ של הטלפון סוגר חלון, ואחר כך חוזר ללשונית הקודמת
+const hist = (f, s) => { try { history[f](s, ''); } catch {} };
+$('dlg').addEventListener('close', () => { if (shut) { const f = shut; shut = null; f(); } document.body.append($('toast')); for (const x of document.querySelectorAll('.fly')) x.remove(); if (!$('dlg').open && history.state?.sheet) history.back(); });
+addEventListener('popstate', e => { close(); const t = e.state?.tab; if (t && t !== tab) { tab = t; draw(); scrollTo(0, 0); } });
+$('dlg').onclick = e => { if (e.target === $('dlg') || e.target.closest('[data-x]')) close(); };
+const err = e => { const p = $('dlg-in').querySelector('.err'); p && $('dlg').open ? p.textContent = message(e.message) : toast(() => message(e.message)); };
+
+function book(m) {
+  const c = at(round, m), name = titleOf(m), d = M[m].d, isMe = c && me && c.u === me.u, same = round === 1 ? mates(m) : [], more = same.filter(x => !at(round, x)), own = me ? same.filter(x => at(round, x)?.u === me.u) : [];
+  const gift = own.length ? t('ownGift', name, mas(own)) : t('bookGift', name, TWO.includes(m)) + (same.length ? ' ' + t('sameVolume', same.length, mas(same)) : '');
+  sheet(`<h2>${t('tractate', name)}</h2>` + (!c ? `${quote('shortQuote', 'participantsSource')}<p>${t('dapim', d)}${left > 0 ? '. ' + t('by', pace(d)) : ''}.</p>
+    ${round === 1 ? `<p class="gift">${GIFT(gift)}</p>` : ''}
+    ${more.length ? `<fieldset class="mates" id="d-more"><legend>${t('optional')}</legend><span>${t('atHome', more.length)}</span>${more.map(x => `<label><input type="checkbox" value="${x}"><span>${t('also', titleOf(x))} <small>${t('dapim', M[x].d)}</small></span></label>`).join('')}<small id="d-sum" role="status">${t('enough')}</small></fieldset>` : ''}
+    <p class="err" role="alert"></p><button class="go" id="d-take">${t('take', mas([m]))}</button><button class="alt" data-x>${t('back')}</button>`
+    : `<p>${isMe ? t('yours') : `${t('takenBy')}: <b>${esc(uname(c.u))}</b>`}</p><div class="bar"><i style="width:${count(c.p) / d * 100}%"></i></div>
+    <p>${isDone(c) ? t('bookDone') : t('bookProgress', count(c.p), d)}</p>${c.d?.length ? `<p>${dedLine(c)}</p>` : ''}<p class="err" role="alert"></p>
+    ${isMe ? `<button class="go" id="d-mine">${t('mark')}</button><button class="alt" id="d-ded">${t('dedicate')}</button>` : ''}<button class="alt" data-x>${t('close')}</button>${isMe || key ? `<button class="txt" id="d-rel">${t('releaseOthers')}</button>` : ''}`));
+  const picked = () => [m, ...[...document.querySelectorAll('#d-more input:checked')].map(x => +x.value)];
+  if ($('d-more')) $('d-more').onchange = () => { const p = picked(), d = p.reduce((a, x) => a + M[x].d, 0); $('d-take').textContent = t('take', mas(p)); $('d-sum').textContent = p.length > 1 ? t('sum', d, left > 0 && pace(d)) : t('enough'); };
+  if ($('d-take')) $('d-take').onclick = () => { const p = picked(); if (!me) return join(...p); const b = $('d-take'), was = b.textContent; b.disabled = true; b.textContent = t('wait'); take(...p).finally(() => { b.disabled = false; b.textContent = was; }); };
+  if ($('d-mine')) $('d-mine').onclick = () => { close(); go('mine'); };
+  if ($('d-ded')) $('d-ded').onclick = () => dedicate(round + '-' + m);
+  if ($('d-rel')) $('d-rel').onclick = () => release(m);
+}
+function release(m) {
+  sheet(`<h2>${t('confirm', titleOf(m))}</h2><p>${t('confirmText')}</p><p class="err" role="alert"></p><button class="go" data-x>${t('keep')}</button><button class="alt" id="r-yes" disabled>${t('yesRelease')}</button>`);
+  const b = $('r-yes'); setTimeout(() => { b.disabled = false; }, 900); // לחיצה כפולה לא מוחקת סימונים בטעות
+  b.onclick = async () => {
+    b.disabled = true;
+    try { await send('release', { t: me?.t, key, r: round, m }).catch(async e => { if (e.status !== 404) throw e; adopt(await api('state')); draw(); }); fresh = -1; close(); toast(() => t('returned', titleOf(m))); } catch (x) { err(x); b.disabled = false; }
+  };
+}
+async function take(m, ...also) {
+  try {
+    try { await send('claim', { t: me.t, r: round, m }); }
+    catch (e) {
+      if (e.status !== 409) throw e;
+      adopt(await api('state')); draw();
+      if (at(round, m)?.u !== me.u) return sheet(`<h2>${t('justTaken', titleOf(m))}</h2><p>${t('beaten')}</p><button class="go" data-x>${t('chooseAnother')}</button>`);
+    }
+    const got = [m]; for (const x of also) try { await send('claim', { t: me.t, r: round, m: x }); got.push(x); } catch {} // מסכת מצורפת שנתפסה בינתיים לא מפילה את הבחירה הראשונה
+    if (got.length <= also.length) { try { adopt(await api('state')); draw(); } catch {} for (const x of also) if (!got.includes(x) && at(round, x)?.u === me.u) got.push(x); }
+    const n = mine().length, lost = also.filter(x => !got.includes(x)), days = got.reduce((a, x) => a + M[x].d, 0), full = !S.claims.some(c => c.r === round + 1) && S.claims.filter(c => c.r === round).length === M.length;
+    sheet(`<h2>${full ? t('allTaken') : t('claimed', got.length, mas(got))}</h2>
+    ${lost.length ? `<p>${t('lost', mas(lost), lost.every(x => at(round, x)))}</p>` : ''}
+    <p>${t('praise', n)} ${t('takenCount', S.claims.filter(c => c.r === round).length)}</p>
+    <p>${left > 0 ? t('finishPace', pace(days)) : ''}${t('celebrate')}</p>
+    ${round === 1 ? `<p class="gift">${GIFT(t('yourGift', mas([m, ...mates(m)].sort((a, b) => a - b)), mates(m).length, TWO.includes(m)))}</p>` : ''}
+    ${quote('blessing', 'blessingSource')}<button class="go" id="d-ded">${t('dedicateNow')}</button><button class="alt" id="d-inv">${t(full ? 'tell' : 'inviteOne')}</button><button class="txt" id="d-start">${t('begin')}</button>`);
+    $('d-inv').onclick = () => share(t(full ? 'shareFull' : 'shareClaim', group(), mas(got), round === 1));
+    const id = round + '-' + m; $('d-ded').onclick = () => dedicate(id);
+    fresh = m; setTimeout(() => { fresh = -1; }, 60000);
+    $('d-start').onclick = () => { close(); go('mine'); };
+    letters();
+  } catch (e) { err(e); }
+}
+const once = code(16); // אותה הרשמה שנשלחה שוב אחרי ניתוק לא יוצרת אדם כפול
+function join(m, ...also) {
+  sheet(`<h2>${t('welcome')}</h2><p class="soft">${t('publicName')}</p><form id="f-join"><label>${t('fullName')}<input id="j-n" maxlength="40" autocomplete="name"></label><p class="err" role="alert"></p><button class="go">${t('take', mas([m, ...also]))}</button></form><button class="txt" id="j-code">${t('registered')}</button>`);
+  $('j-code').onclick = askCode;
+  $('f-join').onsubmit = async e => {
+    e.preventDefault(); const b = e.submitter || $('f-join').querySelector('.go'); b.disabled = true;
+    try { if (!me) { const d = await api('join', { n: $('j-n').value, c: once }); me = { u: d.u, t: d.t }; adopt(d.state); store.set('shas-me-' + g, me); if (!DEMO) manifest(); } await take(m, ...also); }
+    catch (x) { err(x); } b.disabled = false;
+  };
+}
+function askCode() {
+  sheet(`<h2>${t('withCode')}</h2><p>${t('codeText')}</p><form id="f-code"><label>${t('code')}<input id="c-in" dir="ltr" maxlength="20" autocomplete="off" autocapitalize="none"></label><p class="err" role="alert"></p><button class="go">${t('enter')}</button></form>`);
+  $('f-code').onsubmit = async e => {
+    e.preventDefault(); const token = $('c-in').value.trim().toLowerCase();
+    try { const d = await api('who', { t: token }); if (d.gabbai) { key = token; store.set('shas-key-' + g, key); toast(() => t('asGabbai')); } else { me = { u: d.u, t: token }; store.set('shas-me-' + g, me); if (!DEMO) manifest(); toast(() => t('welcomeBack')); } adopt(d.state); round = 0; close(); draw(); }
+    catch (x) { err(x); }
+  };
+}
+function showCode(title, text, c, then) {
+  sheet(`<h2>${title}</h2><p>${text}</p><input id="s-c" readonly dir="ltr" value="${esc(c)}" aria-label="${t('code')}"><button class="go" id="s-copy">${t('copy')}</button><button class="alt" data-x>${t('close')}</button>`);
+  $('s-copy').onclick = () => copy(c); if (then) then();
+}
+async function copy(text) { try { await navigator.clipboard.writeText(text); toast(() => t('copied')); } catch { toast(() => t('copyError')); } }
+const link = () => DEMO ? t('demoLink') : location.origin + '/x/' + g;
+function share(t) { const a = document.createElement('a'); a.href = 'https://wa.me/?text=' + encodeURIComponent(t + '\n' + link()); a.target = '_blank'; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove(); }
+
+/* ---------- אירועים ---------- */
+function go(v) { if (v !== tab) hist(history.state?.sheet ? 'replaceState' : 'pushState', { tab: v }); tab = v; draw(); scrollTo(0, 0); }
+$('nav').onclick = e => { const b = e.target.closest('[data-v]'); if (b) go(b.dataset.v); };
+$('shelves').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; S ? book(+b.dataset.m) : $('new-name').focus(); };
+$('rounds').onclick = e => { const b = e.target.closest('[data-r]'); if (b) { round = +b.dataset.r; draw(); } };
+$('b-pick').onclick = () => go('shelf');
+$('b-next').onclick = () => { round = S.open; draw(); };
+$('len').onclick = e => { const b = e.target.closest('[data-l]'); if (b) { len = len === +b.dataset.l ? -1 : +b.dataset.l; draw(); } };
+$('b-share').onclick = () => share(t('shareAll', group(), S.open === 1));
+$('b-copy').onclick = () => copy(link());
+
+let saveT, lastNext = 0;
+async function flush() {
+  if (busy || !me || !S) return;
+  busy = true; clearTimeout(saveT);
+  for (const id of Object.keys(pend)) {
+    const d = { ...pend[id] }, [r, m] = id.split('-').map(Number), sent = () => { for (const i in d) if (pend[id]?.[i] === d[i]) delete pend[id][i]; if (pend[id] && !Object.keys(pend[id]).length) delete pend[id]; };
+    try { await api('progress', { t: me.t, r, m, d }); sent(); offline = false; }
+    catch (e) {
+      if (e.status >= 400 && e.status < 500) { sent(); toast(() => t('markError', message(e.message))); }
+      else { if (!offline) toast(() => t('saved')); offline = true; break; }
+    }
+  }
+  ver++; busy = false; keep(); if (tab === 'mine') drawMine();
+  if (Object.keys(pend).length && !offline) saveT = setTimeout(flush, 500);
+}
+addEventListener('online', () => flush()); addEventListener('pagehide', () => flush());
+function mark(c, p) {
+  const was = isDone(c), k0 = count(c.p); c = S.claims.find(x => x.r === c.r && x.m === c.m); const ch = pend[c.r + '-' + c.m] ??= {}; [...p].forEach((x, i) => { if (x !== c.p[i]) ch[i] = x; }); c.p = p; ver++; keep(); draw(); clearTimeout(saveT); saveT = setTimeout(flush, 500);
+  const d = M[c.m].d, k1 = count(p), step = k1 > k0 && k1 < d ? [3, 2, 1].find(q => k0 < d * q / 4 && k1 >= d * q / 4) : 0;
+  if (!was && isDone(c)) {
+    sheet(`<h2>${t('hadran', titleOf(c.m))}</h2><p>${t('hadranText')}</p><button class="go" id="d-inv">${t('tell')}</button><button class="alt" id="d-see">${t('see')}</button>`);
+    $('d-see').onclick = () => { round = c.r; fresh = c.m; setTimeout(() => { fresh = -1; }, 9000); close(); go('shelf'); };
+    $('d-inv').onclick = () => share(t('shareDone', group(), titleOf(c.m))); letters();
+  }
+  else if (step) { toast(() => t('milestone', step, titleOf(c.m))); if (step === 2) letters(); }
+}
+$('v-mine').onclick = e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const a = b.dataset.a, c = b.dataset.id && S.claims.find(x => x.r + '-' + x.m === b.dataset.id);
+  if (a === 'shelf') go('shelf');
+  if (a === 'ded') dedicate(b.dataset.id);
+  if (a === 'add') { round = 1; draw(); book(+b.dataset.m); }
+  if (a === 'swap') { round = c.r; draw(); release(c.m); }
+  if (a === 'cal') { const e = left > 0 ? endDay : noon(60); const w = left > 0 ? Math.min(5, Math.ceil((M[c.m].d - count(c.p)) * 7 / left)) : 5; location.href = `/cal/${g}?m=${c.m}&w=${w}&e=${e.getFullYear()}${String(e.getMonth() + 1).padStart(2, 0)}${String(e.getDate()).padStart(2, 0)}`; }
+  if (a === 'code') askCode();
+  if (a === 'home') home();
+  if (a === 'mycode') showCode(t('myCode'), t('personal'), me.t);
+  if (a === 'pages') { openPages = openPages === b.dataset.id ? '' : b.dataset.id; drawMine(); }
+  if (a === 'next' && Date.now() - lastNext > 600) { lastNext = Date.now(); mark(c, c.p.replace('0', '1')); }
+  if (a === 'page') { const i = +b.dataset.i; mark(c, c.p.slice(0, i) + (c.p[i] === '1' ? '0' : '1') + c.p.slice(i + 1)); $('v-mine').querySelector(`.pages [data-i="${i}"]`)?.focus({ preventScroll: true }); }
+};
+$('f-new').onsubmit = async e => {
+  e.preventDefault(); const b = $('f-new').querySelector('button'); b.disabled = true;
+  try { const d = await api('new', { name: $('new-name').value }); key = d.key; store.set('shas-key-' + d.g, key); await enter(d.g);
+    showCode(t('opened'), t('gabbai'), key); }
+  catch (x) { $('start-err').textContent = message(startError = x.message); } b.disabled = false;
+};
+$('f-open').onsubmit = async e => { e.preventDefault(); const c = $('open-code').value.trim().toLowerCase(); if (!/^[a-z0-9]{6,12}$/.test(c)) return $('start-err').textContent = message(startError = UI.he.badCode); try { await enter(c); } catch (x) { $('start-err').textContent = message(startError = x.message); } };
+
+/* ---------- התחלה ---------- */
+function manifest() { let l = document.querySelector('link[rel=manifest]'); if (!l) { l = document.createElement('link'); l.rel = 'manifest'; document.head.append(l); } l.href = '/app/' + g + (me ? '?k=' + me.t : ''); }
+async function enter(id) {
+  const old = g; g = id;
+  let s; try { s = await api('state'); } catch (e) { g = old; throw e; }
+  me = store.get('shas-me-' + g) || s.me || null; pend = store.get('shas-pend-' + g) || {}; round = 0; key = store.get('shas-key-' + g) || '';
+  if (me && !s.users.some(u => u.u === me.u)) me = null;
+  if (me) store.set('shas-me-' + g, me);
+  const k = (location.hash.match(/^#k=([a-z0-9]{8,20})$/) || [])[1];
+  if (!me && k && !DEMO) try { const d = await api('who', { t: k }); if (d.u) { me = { u: d.u, t: k }; store.set('shas-me-' + g, me); } } catch {}
+  adopt(s);
+  if (!DEMO) {
+    store.set('shas-last', g); history.replaceState({ tab }, '', '/x/' + g);
+    manifest();
+  }
+  draw(); flush();
+}
+async function refresh() { if (!S || DEMO) return; await flush(); if (document.hidden || busy || $('dlg').open) return; try { const v = ver, s = await api('state'); if (v === ver && !busy && !$('dlg').open) { const old = S.log[0]?.at || 0, l = s.log[0]; adopt(s); draw(); if (l && l.at > old && l.u !== me?.u) toast(() => `${t('log', titleOf(l.m), l.k === 'done')}: ${uname(l.u)}!`); } } catch {} }
+setInterval(refresh, 25000); document.addEventListener('visibilitychange', refresh);
+
+$('demo').hidden = !DEMO;
+document.fonts?.load('900 20px "Frank Ruhl Libre"', 'ש').then(() => { if (!$('dlg').open) draw(); }).catch(() => {});
+language(initialLanguage());
+const inLink = (location.pathname.match(/^\/x\/([a-z0-9]{6,12})/) || [])[1], id = DEMO ? 'demo' : inLink || (location.search.includes('new') ? '' : store.get('shas-last'));
+async function open() {
+  if (!id && !location.search.includes('new')) return location.replace('/');
+  if (!id) { state = 'start'; return draw(); }
+  $('load-t').textContent = t(loadKey = 'loading'); $('b-retry').hidden = true;
+  try { await enter(id); }
+  catch (e) {
+    if (e.status === 404 && !inLink) { state = 'start'; return draw(); }
+    $('load-t').textContent = t(loadKey = e.status === 404 ? 'badLink' : 'unavailable'); $('b-retry').hidden = e.status === 404;
+  }
+}
+$('b-retry').onclick = open; open();
+}
+</script>
+</body>
+</html>
